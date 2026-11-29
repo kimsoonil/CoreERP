@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-11-29T04:36:41.314Z",
+  "recordedAt": "2026-11-29T04:38:08.389Z",
   "scope": "Disposable local PostgreSQL 18.7 and actual Java 21 packaged JAR, demo+owner profiles, 192MiB heap; NOT a 512MiB container or remote deployment test",
   "seedProducts": 10000,
   "initialAccounts": [

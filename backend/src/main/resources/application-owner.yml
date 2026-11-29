@@ -2,6 +2,13 @@
 app:
   owner-only: true
   owner-username: ${APP_OWNER_USERNAME:admin}
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 4
+      minimum-idle: 0
+      idle-timeout: 60000
+      keepalive-time: 0
 server:
   servlet:
     session:
