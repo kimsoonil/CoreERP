@@ -1,0 +1,9 @@
+# Select with demo,owner only on a NEW dedicated synthetic-data database.
+app:
+  owner-only: true
+  owner-username: ${APP_OWNER_USERNAME:admin}
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true

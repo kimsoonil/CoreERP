@@ -4,6 +4,10 @@
 
 기존 `flow-ledger`의 재고 잠금·멱등 요청·세션 보안 설계를 참고해 새 모노레포에서 확장했습니다. 기존 저장소, 게임 DB, 운영 배포본은 수정하지 않았습니다. **MVP 로컬 실행과 자동 테스트를 제공하며, 외부 운영 서버에는 배포하지 않았습니다.**
 
+## Owner-only deployment preparation
+
+[Owner access and cost review](docs/deployment-owner-plan.md): owner policy and local packaged startup verified; no paid service or remote database created yet.
+
 ## 빠르게 살펴보기
 
 [p50·쓰기 지연 후속 분석과 재측정](docs/soak-write-recovery.md): 매출을 한 SQL·한 스냅샷으로 통합하고 계정 상태 조회와 집계 버전 중복 갱신을 줄였습니다. 인덱스 제거 후보는 읽기 회귀로 채택하지 않았습니다. 같은 날 기준·최종 15분 측정, 원본 요청, 재고 정합성과 제외한 실행의 사유를 함께 공개합니다. **운영 배포 전**입니다.
@@ -111,7 +115,7 @@ npm run dev
 
 ## 검증
 
-[커버리지 측정·전후 비교·남은 검증](docs/coverage.md): Java 라인 85.65%·분기 78.00%, React 라인 96.62%·분기 91.17%. 전체 소스를 포함한 로컬 측정이며 Playwright 커버리지는 합산하지 않습니다.
+[커버리지 측정·전후 비교·남은 검증](docs/coverage.md): Java 라인 86.96%·분기 79.09%, React 라인 96.62%·분기 91.17%. 전체 소스를 포함한 로컬 측정이며 Playwright 커버리지는 합산하지 않습니다.
 
 ```sh
 cd backend
@@ -129,7 +133,7 @@ npm run test:e2e
 
 검증 항목: 초과 출고/예약 거부, 동시 요청 재고 정합성, 중복 출고 단일 차감, 부분 입고 초과 거부, 강제 DB 장애 전체 롤백, 권한·CSRF·계정 상태, 원본 거래와 SQL 집계 일치. 브라우저는 실제 API로 상품 생성 → 발주 → 두 번 부분 입고 → 판매 예약 → 출고 → 매출 +3,000원·1건 → 취소 후 재고·매출 원복, 모바일 메뉴, 1만 상품 페이지 이동·검색을 검사합니다.
 
-검증 완료: Java 단위·통합 테스트 57개, 프런트 단위·컴포넌트 테스트 61개, 브라우저 검사 4개. [GitHub Actions 5개 작업 전체 성공](https://github.com/kimsoonil/CoreERP/actions/runs/46219138077). CI는 같은 코드의 Testcontainers, 프런트, 브라우저, Docker 기동, SQL 벤치마크를 실행하며 원격 결과는 Actions 기록을 확인하세요. 미실행 검사를 통과했다고 간주하지 않습니다.
+검증 완료: Java 단위·통합 테스트 62개, 프런트 단위·컴포넌트 테스트 61개, 브라우저 검사 4개. [GitHub Actions 5개 작업 전체 성공](https://github.com/kimsoonil/CoreERP/actions/runs/46219138077). CI는 같은 코드의 Testcontainers, 프런트, 브라우저, Docker 기동, SQL 벤치마크를 실행하며 원격 결과는 Actions 기록을 확인하세요. 미실행 검사를 통과했다고 간주하지 않습니다.
 
 ## 설계·측정·포트폴리오 문서
 

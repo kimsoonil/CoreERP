@@ -1,0 +1,18 @@
+{
+  "recordedAt": "2026-11-29T04:36:41.314Z",
+  "scope": "Disposable local PostgreSQL 18.7 and actual Java 21 packaged JAR, demo+owner profiles, 192MiB heap; NOT a 512MiB container or remote deployment test",
+  "seedProducts": 10000,
+  "initialAccounts": [
+    "admin"
+  ],
+  "anonymousApiStatus": 401,
+  "anonymousSwaggerStatus": 401,
+  "ownerLoginStatus": 200,
+  "secureHttpOnlySameSiteCookie": true,
+  "ownerReadProducts": 10000,
+  "ownerCreateProductStatus": 200,
+  "correctPasswordOtherAdminStatus": 401,
+  "ownerLogoutStatus": 204,
+  "afterLogoutStatus": 401,
+  "actualExternalDeployment": false
+}

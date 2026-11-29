@@ -25,8 +25,9 @@ public class SecurityConfig {
   }
 
   @Bean
-  UserDetailsService users(CoreMapper db) {
+  UserDetailsService users(CoreMapper db, OwnerAccess owner) {
     return name -> {
+      if (!owner.allows(name)) throw new UsernameNotFoundException("Unknown user");
       var u = db.account(name);
       if (u == null) throw new UsernameNotFoundException("Unknown user");
       return User.withUsername(name)
@@ -38,18 +39,16 @@ public class SecurityConfig {
   }
 
   @Bean
-  SecurityFilterChain chain(HttpSecurity http, CoreMapper db, ObjectMapper json) throws Exception {
+  SecurityFilterChain chain(HttpSecurity http, CoreMapper db, ObjectMapper json, OwnerAccess owner)
+      throws Exception {
     http.authorizeHttpRequests(
-            a ->
-                a.requestMatchers(
-                        "/api/health",
-                        "/api/auth/csrf",
-                        "/swagger-ui.html",
-                        "/swagger-ui/**",
-                        "/v3/api-docs/**")
-                    .permitAll()
-                    .anyRequest()
-                    .authenticated())
+            a -> {
+              a.requestMatchers("/api/health", "/api/auth/csrf").permitAll();
+              if (!owner.enabled())
+                a.requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**")
+                    .permitAll();
+              a.anyRequest().authenticated();
+            })
         .csrf(
             c ->
                 c.csrfTokenRepository(new HttpSessionCsrfTokenRepository())
@@ -104,7 +103,7 @@ public class SecurityConfig {
             var a = SecurityContextHolder.getContext().getAuthentication();
             if (a != null && a.isAuthenticated() && !a.getName().equals("anonymousUser")) {
               var status = db.accountStatus(a.getName());
-              if (!"ACTIVE".equals(status)) {
+              if (!owner.allows(a.getName()) || !"ACTIVE".equals(status)) {
                 SecurityContextHolder.clearContext();
                 var session = q.getSession(false);
                 if (session != null) session.invalidate();

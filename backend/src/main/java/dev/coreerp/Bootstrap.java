@@ -10,17 +10,19 @@ public class Bootstrap implements ApplicationRunner {
   private final CoreMapper db;
   private final PasswordEncoder encoder;
   private final Environment env;
+  private final OwnerAccess owner;
 
-  public Bootstrap(CoreMapper d, PasswordEncoder e, Environment n) {
+  public Bootstrap(CoreMapper d, PasswordEncoder e, Environment n, OwnerAccess o) {
     db = d;
     encoder = e;
     env = n;
+    owner = o;
   }
 
   public void run(ApplicationArguments args) {
     String p = env.getProperty("app.admin-password", "");
-    if (!p.isBlank()) create("admin", p, "ADMIN");
-    if (env.matchesProfiles("demo")) {
+    if (!p.isBlank()) create(owner.enabled() ? owner.username() : "admin", p, "ADMIN");
+    if (env.matchesProfiles("demo") && !owner.enabled()) {
       String demo = env.getProperty("app.demo-password", "");
       for (String role : new String[] {"PURCHASE", "WAREHOUSE", "SALES"})
         create(role.toLowerCase(), demo, role);

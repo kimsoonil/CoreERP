@@ -1,0 +1,31 @@
+# REVIEW ONLY: creating this paid service requires explicit cost approval.
+# Existing game/Supabase data is never referenced. Neon is a NEW dedicated DB.
+services:
+  - type: web
+    name: coreerp-owner-api
+    runtime: docker
+    plan: starter
+    region: singapore
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: demo,owner
+      - key: APP_OWNER_USERNAME
+        value: admin
+      - key: APP_ADMIN_PASSWORD
+        generateValue: true
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DAILY_BATCH_ENABLED
+        value: "false"
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xms64m -Xmx192m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=48m -Xss512k"

@@ -1,0 +1,32 @@
+{
+  "recordedDate": "2026-11-29",
+  "scope": "Fresh disposable PostgreSQL 18.7, Java21 clean verify, all application classes; MyBatis XML not included",
+  "tests": 62,
+  "counters": {
+    "instruction": {
+      "covered": 3589,
+      "missed": 652
+    },
+    "branch": {
+      "covered": 174,
+      "missed": 46
+    },
+    "line": {
+      "covered": 567,
+      "missed": 85
+    },
+    "complexity": {
+      "covered": 209,
+      "missed": 91
+    },
+    "method": {
+      "covered": 140,
+      "missed": 49
+    },
+    "class": {
+      "covered": 51,
+      "missed": 2
+    }
+  },
+  "deployment": "Not deployed; paid service approval pending"
+}

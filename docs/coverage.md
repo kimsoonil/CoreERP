@@ -1,5 +1,9 @@
 # Java·React 커버리지 측정과 보강
 
+## Owner-only deployment preparation (2026-11-29)
+
+Java 62 tests passed with a fresh disposable PostgreSQL 18.7 database. JaCoCo line coverage: 86.96% (567/652); branch: 79.09% (174/220). React source is unchanged. [Raw counters](evidence/coverage-owner.json). Remote deployment and paid resources are pending cost approval. Earlier benchmark results refer to their recorded code versions.
+
 ## 최신 재검증 — p50·쓰기 추가 분석
 
 2026-11-29, 빈 일회용 PostgreSQL 18.7에서 Java 21 `clean verify`로 **57개**가 통과했습니다. Java 라인 **85.65%(549/641)**·분기 **78.00%(156/200)**입니다. 단일 매출 SQL과 기존 세 SQL의 결과 동등성, KST·일/월·취소·큰 금액·상위 100개 동률, 집계 버전 중복 갱신 방지를 추가했습니다. 로그인·잠금·권한과 재고·배치 검사는 유지했습니다.
