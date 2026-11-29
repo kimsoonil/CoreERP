@@ -1,0 +1,32 @@
+{
+  "recordedAt": "2026-11-29T03:08:35.740Z",
+  "secondsSinceTraceCreation": 855,
+  "scope": "Read-only live pg_stat_user_tables snapshot; asynchronous stats may lag; includes pre-soak transactions; NOT transaction timing attribution",
+  "partialIndexPresent": true,
+  "rows": [
+    {
+      "relname": "inventory",
+      "n_tup_upd": "23896",
+      "n_tup_hot_upd": "23896",
+      "n_dead_tup": "194",
+      "last_autovacuum": null,
+      "last_autoanalyze": "2026-11-29T03:07:18.646Z"
+    },
+    {
+      "relname": "sales_orders",
+      "n_tup_upd": "15933",
+      "n_tup_hot_upd": "15866",
+      "n_dead_tup": "101",
+      "last_autovacuum": "2026-11-29T03:06:18.645Z",
+      "last_autoanalyze": "2026-11-29T03:08:18.648Z"
+    },
+    {
+      "relname": "shipments",
+      "n_tup_upd": "7966",
+      "n_tup_hot_upd": "0",
+      "n_dead_tup": "1277",
+      "last_autovacuum": "2026-11-29T03:06:18.670Z",
+      "last_autoanalyze": "2026-11-29T03:08:18.657Z"
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "recordedAt": "2026-11-29T03:27:24.712Z",
+  "environment": {
+    "os": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M4",
+    "node": "v24.19.0",
+    "server": "postgres (PostgreSQL) 18.7",
+    "basebackupClient": "pg_basebackup (PostgreSQL) 19.0",
+    "api": "Java 21, Spring Boot, Hikari maximum 12",
+    "scope": "New temporary loopback-only clusters and owned child APIs; NOT production deployment"
+  },
+  "pitr": {
+    "method": "Physical pg_basebackup + archived WAL + named recovery target, promoted NEW cluster",
+    "targetName": "coreerp_before_later_trade",
+    "targetLsn": "0/44F5300",
+    "targetTime": "2026-11-29 12:27:28.257418+09",
+    "tablesCompared": 25,
+    "allTableFingerprintsEqual": true,
+    "earlierCommittedShipmentPresent": true,
+    "laterCommittedOrderAbsent": true,
+    "sourceStockAfterLaterTrade": {
+      "onHand": 13,
+      "reserved": 0
+    },
+    "recoveredStock": {
+      "onHand": 17,
+      "reserved": 0
+    },
+    "restoredApiLogin": true,
+    "restoredApiSalesEqual": true,
+    "measuredRecoveryAndApiMs": 2357.06,
+    "limits": "Local named WAL restore point, same machine/storage; no remote archive or production RPO/RTO claim; physical recovery can advance sequences"
+  },
+  "serverCrash": {
+    "injection": "pg_ctl stop -m immediate (entire PostgreSQL instance) during shipment; SIGKILL owned Java API; restart both",
+    "inFlightStatus": 0,
+    "committedTradeSurvived": true,
+    "uncommittedShipmentRolledBack": true,
+    "stockAfterCrash": {
+      "onHand": 10,
+      "reserved": 3
+    },
+    "oldSessionAfterApiRestart": 401,
+    "reloginAndSameKeyRetry": 200,
+    "stockAfterRetry": {
+      "onHand": 7,
+      "reserved": 0
+    },
+    "recoveryToSuccessfulRetryMs": 42018.19,
+    "crashRecoveryLogObserved": true,
+    "limits": "Service processes on one host, NOT OS power loss, disk corruption, multi-node failover, or operator response time"
+  },
+  "soak": {
+    "configuredMinutes": 15,
+    "actualSeconds": 900.12,
+    "sessions": 8,
+    "readWorkers": 6,
+    "writeWorkers": 2,
+    "readThinkTimeMs": 40,
+    "writeCycleThinkTimeMs": 200,
+    "warmupExcluded": 30,
+    "requests": 144709,
+    "p50Ms": 4.06,
+    "p95Ms": 7.63,
+    "p99Ms": 9.09,
+    "maxMs": 90.27,
+    "statuses": {
+      "200": 144709
+    },
+    "operations": {
+      "products": 39845,
+      "inventory": 39844,
+      "salesReport": 39844,
+      "reserve": 8392,
+      "ship": 8392,
+      "cancelShipment": 8392
+    },
+    "completedReserveShipCancelCycles": 8392,
+    "finalStock": {
+      "onHand": 100000,
+      "reserved": 0
+    },
+    "invalidInventoryRows": 0,
+    "perMinute": [
+      {
+        "minute": 1,
+        "requests": 9771,
+        "p50Ms": 3.68,
+        "p95Ms": 6.95,
+        "p99Ms": 8.58,
+        "maxMs": 25.6,
+        "statuses": {
+          "200": 9771
+        }
+      },
+      {
+        "minute": 2,
+        "requests": 9687,
+        "p50Ms": 4.18,
+        "p95Ms": 7.38,
+        "p99Ms": 8.68,
+        "maxMs": 21.12,
+        "statuses": {
+          "200": 9687
+        }
+      },
+      {
+        "minute": 3,
+        "requests": 9720,
+        "p50Ms": 4.01,
+        "p95Ms": 7.21,
+        "p99Ms": 8.52,
+        "maxMs": 15.94,
+        "statuses": {
+          "200": 9720
+        }
+      },
+      {
+        "minute": 4,
+        "requests": 9672,
+        "p50Ms": 3.99,
+        "p95Ms": 7.2,
+        "p99Ms": 8.46,
+        "maxMs": 17.55,
+        "statuses": {
+          "200": 9672
+        }
+      },
+      {
+        "minute": 5,
+        "requests": 9564,
+        "p50Ms": 4.31,
+        "p95Ms": 7.52,
+        "p99Ms": 8.77,
+        "maxMs": 19.96,
+        "statuses": {
+          "200": 9564
+        }
+      },
+      {
+        "minute": 6,
+        "requests": 9562,
+        "p50Ms": 4.29,
+        "p95Ms": 7.72,
+        "p99Ms": 9.02,
+        "maxMs": 20.29,
+        "statuses": {
+          "200": 9562
+        }
+      },
+      {
+        "minute": 7,
+        "requests": 9547,
+        "p50Ms": 4.33,
+        "p95Ms": 7.93,
+        "p99Ms": 9.11,
+        "maxMs": 21.51,
+        "statuses": {
+          "200": 9547
+        }
+      },
+      {
+        "minute": 8,
+        "requests": 9557,
+        "p50Ms": 4.31,
+        "p95Ms": 7.87,
+        "p99Ms": 9,
+        "maxMs": 20.31,
+        "statuses": {
+          "200": 9557
+        }
+      },
+      {
+        "minute": 9,
+        "requests": 9552,
+        "p50Ms": 4.29,
+        "p95Ms": 7.97,
+        "p99Ms": 9.19,
+        "maxMs": 22.19,
+        "statuses": {
+          "200": 9552
+        }
+      },
+      {
+        "minute": 10,
+        "requests": 9552,
+        "p50Ms": 4.28,
+        "p95Ms": 7.89,
+        "p99Ms": 9.13,
+        "maxMs": 21.25,
+        "statuses": {
+          "200": 9552
+        }
+      },
+      {
+        "minute": 11,
+        "requests": 9564,
+        "p50Ms": 4.32,
+        "p95Ms": 7.95,
+        "p99Ms": 9.15,
+        "maxMs": 15.43,
+        "statuses": {
+          "200": 9564
+        }
+      },
+      {
+        "minute": 12,
+        "requests": 9690,
+        "p50Ms": 3.96,
+        "p95Ms": 7.75,
+        "p99Ms": 9.36,
+        "maxMs": 47.27,
+        "statuses": {
+          "200": 9690
+        }
+      },
+      {
+        "minute": 13,
+        "requests": 9810,
+        "p50Ms": 3.42,
+        "p95Ms": 7.09,
+        "p99Ms": 8.87,
+        "maxMs": 24.14,
+        "statuses": {
+          "200": 9810
+        }
+      },
+      {
+        "minute": 14,
+        "requests": 9759,
+        "p50Ms": 3.48,
+        "p95Ms": 7.58,
+        "p99Ms": 10.44,
+        "maxMs": 41.5,
+        "statuses": {
+          "200": 9759
+        }
+      },
+      {
+        "minute": 15,
+        "requests": 9702,
+        "p50Ms": 3.89,
+        "p95Ms": 7.82,
+        "p99Ms": 10.11,
+        "maxMs": 90.27,
+        "statuses": {
+          "200": 9702
+        }
+      }
+    ],
+    "resourceSamples": [
+      {
+        "elapsedSeconds": 60,
+        "javaRssKiB": 368640,
+        "databaseBytes": 21780159
+      },
+      {
+        "elapsedSeconds": 120,
+        "javaRssKiB": 370128,
+        "databaseBytes": 22877887
+      },
+      {
+        "elapsedSeconds": 180,
+        "javaRssKiB": 370768,
+        "databaseBytes": 23910079
+      },
+      {
+        "elapsedSeconds": 240,
+        "javaRssKiB": 371440,
+        "databaseBytes": 24860351
+      },
+      {
+        "elapsedSeconds": 300,
+        "javaRssKiB": 372016,
+        "databaseBytes": 25794239
+      },
+      {
+        "elapsedSeconds": 360,
+        "javaRssKiB": 372208,
+        "databaseBytes": 26670783
+      },
+      {
+        "elapsedSeconds": 420,
+        "javaRssKiB": 372288,
+        "databaseBytes": 27743935
+      },
+      {
+        "elapsedSeconds": 480,
+        "javaRssKiB": 372304,
+        "databaseBytes": 28841663
+      },
+      {
+        "elapsedSeconds": 540,
+        "javaRssKiB": 372368,
+        "databaseBytes": 29816511
+      },
+      {
+        "elapsedSeconds": 600,
+        "javaRssKiB": 372640,
+        "databaseBytes": 30758591
+      },
+      {
+        "elapsedSeconds": 660,
+        "javaRssKiB": 372768,
+        "databaseBytes": 31585983
+      },
+      {
+        "elapsedSeconds": 720,
+        "javaRssKiB": 372800,
+        "databaseBytes": 32503487
+      },
+      {
+        "elapsedSeconds": 780,
+        "javaRssKiB": 198848,
+        "databaseBytes": 33461951
+      },
+      {
+        "elapsedSeconds": 840,
+        "javaRssKiB": 204448,
+        "databaseBytes": 34502335
+      },
+      {
+        "elapsedSeconds": 900,
+        "javaRssKiB": 221248,
+        "databaseBytes": 35575487
+      }
+    ],
+    "rawSamples": "recovery-soak-samples.csv.gz",
+    "limits": "15-minute paced closed-loop local mixed workload; not 24-hour soak, saturation capacity, real concurrent user count, or proof against memory leaks"
+  }
+}

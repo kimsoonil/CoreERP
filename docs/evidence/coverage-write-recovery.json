@@ -1,0 +1,1505 @@
+{
+  "recordedAt": "2026-11-29",
+  "codeCommit": "52d50b0bbca59ae52d17dc5de1b64c3649ac910a",
+  "scope": "Fresh disposable PostgreSQL 18.7, Java 21 clean verify; unchanged JaCoCo scope. React source unchanged; prior V8 evidence retained separately.",
+  "tests": 57,
+  "java": {
+    "total": {
+      "instruction": {
+        "covered": 3476,
+        "total": 4160,
+        "pct": 83.56
+      },
+      "branch": {
+        "covered": 156,
+        "total": 200,
+        "pct": 78.0
+      },
+      "line": {
+        "covered": 549,
+        "total": 641,
+        "pct": 85.65
+      },
+      "complexity": {
+        "covered": 195,
+        "total": 288,
+        "pct": 67.71
+      },
+      "method": {
+        "covered": 134,
+        "total": 187,
+        "pct": 71.66
+      },
+      "class": {
+        "covered": 50,
+        "total": 52,
+        "pct": 96.15
+      }
+    },
+    "classes": {
+      "dev/coreerp/BatchConfiguration": {
+        "instruction": {
+          "covered": 5,
+          "total": 5,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 2,
+          "total": 2,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 2,
+          "total": 2,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 2,
+          "total": 2,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/UserService": {
+        "instruction": {
+          "covered": 143,
+          "total": 151,
+          "pct": 94.7
+        },
+        "branch": {
+          "covered": 7,
+          "total": 10,
+          "pct": 70.0
+        },
+        "line": {
+          "covered": 26,
+          "total": 28,
+          "pct": 92.86
+        },
+        "complexity": {
+          "covered": 8,
+          "total": 11,
+          "pct": 72.73
+        },
+        "method": {
+          "covered": 6,
+          "total": 6,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/BatchModels$DayDetail": {
+        "instruction": {
+          "covered": 12,
+          "total": 12,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$SalesInput": {
+        "instruction": {
+          "covered": 15,
+          "total": 15,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Application": {
+        "instruction": {
+          "covered": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        "line": {
+          "covered": 1,
+          "total": 3,
+          "pct": 33.33
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 2,
+          "pct": 50.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 2,
+          "pct": 50.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models": {},
+      "dev/coreerp/ReportService": {
+        "instruction": {
+          "covered": 181,
+          "total": 186,
+          "pct": 97.31
+        },
+        "branch": {
+          "covered": 11,
+          "total": 12,
+          "pct": 91.67
+        },
+        "line": {
+          "covered": 30,
+          "total": 31,
+          "pct": 96.77
+        },
+        "complexity": {
+          "covered": 10,
+          "total": 11,
+          "pct": 90.91
+        },
+        "method": {
+          "covered": 4,
+          "total": 4,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$Movement": {
+        "instruction": {
+          "covered": 0,
+          "total": 27,
+          "pct": 0.0
+        },
+        "line": {
+          "covered": 0,
+          "total": 1,
+          "pct": 0.0
+        },
+        "complexity": {
+          "covered": 0,
+          "total": 1,
+          "pct": 0.0
+        },
+        "method": {
+          "covered": 0,
+          "total": 1,
+          "pct": 0.0
+        },
+        "class": {
+          "covered": 0,
+          "total": 1,
+          "pct": 0.0
+        }
+      },
+      "dev/coreerp/Models$CustomerSales": {
+        "instruction": {
+          "covered": 15,
+          "total": 15,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/BatchModels$Summary": {
+        "instruction": {
+          "covered": 42,
+          "total": 42,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$Master": {
+        "instruction": {
+          "covered": 15,
+          "total": 15,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$BuyLine": {
+        "instruction": {
+          "covered": 12,
+          "total": 12,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/ApiController": {
+        "instruction": {
+          "covered": 18,
+          "total": 412,
+          "pct": 4.37
+        },
+        "line": {
+          "covered": 7,
+          "total": 60,
+          "pct": 11.67
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 43,
+          "pct": 2.33
+        },
+        "method": {
+          "covered": 1,
+          "total": 43,
+          "pct": 2.33
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/BatchModels$DailyRequest": {
+        "instruction": {
+          "covered": 6,
+          "total": 6,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/CoreMapper": {},
+      "dev/coreerp/Models$Detail": {
+        "instruction": {
+          "covered": 12,
+          "total": 12,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$UserInput": {
+        "instruction": {
+          "covered": 12,
+          "total": 12,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/BusinessService": {
+        "instruction": {
+          "covered": 1247,
+          "total": 1284,
+          "pct": 97.12
+        },
+        "branch": {
+          "covered": 91,
+          "total": 106,
+          "pct": 85.85
+        },
+        "line": {
+          "covered": 179,
+          "total": 183,
+          "pct": 97.81
+        },
+        "complexity": {
+          "covered": 59,
+          "total": 74,
+          "pct": 79.73
+        },
+        "method": {
+          "covered": 21,
+          "total": 21,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/DailySummaryScheduler": {
+        "instruction": {
+          "covered": 93,
+          "total": 93,
+          "pct": 100.0
+        },
+        "branch": {
+          "covered": 4,
+          "total": 4,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 20,
+          "total": 20,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 5,
+          "total": 5,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 3,
+          "total": 3,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$ProductInput": {
+        "instruction": {
+          "covered": 15,
+          "total": 15,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/MasterService": {
+        "instruction": {
+          "covered": 206,
+          "total": 235,
+          "pct": 87.66
+        },
+        "branch": {
+          "covered": 10,
+          "total": 12,
+          "pct": 83.33
+        },
+        "line": {
+          "covered": 37,
+          "total": 39,
+          "pct": 94.87
+        },
+        "complexity": {
+          "covered": 14,
+          "total": 17,
+          "pct": 82.35
+        },
+        "method": {
+          "covered": 10,
+          "total": 11,
+          "pct": 90.91
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$UserView": {
+        "instruction": {
+          "covered": 18,
+          "total": 18,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$Audit": {
+        "instruction": {
+          "covered": 24,
+          "total": 24,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$ReceiptInput": {
+        "instruction": {
+          "covered": 9,
+          "total": 9,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$Account": {
+        "instruction": {
+          "covered": 18,
+          "total": 18,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/MasterService$Kind": {
+        "instruction": {
+          "covered": 32,
+          "total": 32,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 7,
+          "total": 7,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 2,
+          "total": 2,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 2,
+          "total": 2,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$SalesAggregateRow": {
+        "instruction": {
+          "covered": 36,
+          "total": 36,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$Page": {
+        "instruction": {
+          "covered": 9,
+          "total": 9,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/DailySummaryService": {
+        "instruction": {
+          "covered": 342,
+          "total": 379,
+          "pct": 90.24
+        },
+        "branch": {
+          "covered": 12,
+          "total": 20,
+          "pct": 60.0
+        },
+        "line": {
+          "covered": 61,
+          "total": 67,
+          "pct": 91.04
+        },
+        "complexity": {
+          "covered": 15,
+          "total": 22,
+          "pct": 68.18
+        },
+        "method": {
+          "covered": 11,
+          "total": 12,
+          "pct": 91.67
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$MasterInput": {
+        "instruction": {
+          "covered": 9,
+          "total": 9,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$Item": {
+        "instruction": {
+          "covered": 21,
+          "total": 21,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$Product": {
+        "instruction": {
+          "covered": 21,
+          "total": 21,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$RequestKey": {
+        "instruction": {
+          "covered": 6,
+          "total": 6,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/ApiErrors": {
+        "instruction": {
+          "covered": 83,
+          "total": 121,
+          "pct": 68.6
+        },
+        "branch": {
+          "covered": 1,
+          "total": 2,
+          "pct": 50.0
+        },
+        "line": {
+          "covered": 18,
+          "total": 28,
+          "pct": 64.29
+        },
+        "complexity": {
+          "covered": 8,
+          "total": 11,
+          "pct": 72.73
+        },
+        "method": {
+          "covered": 8,
+          "total": 10,
+          "pct": 80.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$Adjustment": {
+        "instruction": {
+          "covered": 18,
+          "total": 18,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/DailySummaryMapper": {},
+      "dev/coreerp/BusinessException": {
+        "instruction": {
+          "covered": 17,
+          "total": 24,
+          "pct": 70.83
+        },
+        "line": {
+          "covered": 5,
+          "total": 6,
+          "pct": 83.33
+        },
+        "complexity": {
+          "covered": 2,
+          "total": 3,
+          "pct": 66.67
+        },
+        "method": {
+          "covered": 2,
+          "total": 3,
+          "pct": 66.67
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/BatchModels$RunResult": {
+        "instruction": {
+          "covered": 15,
+          "total": 15,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$Inventory": {
+        "instruction": {
+          "covered": 27,
+          "total": 27,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/SecurityConfig$1": {
+        "instruction": {
+          "covered": 55,
+          "total": 55,
+          "pct": 100.0
+        },
+        "branch": {
+          "covered": 7,
+          "total": 10,
+          "pct": 70.0
+        },
+        "line": {
+          "covered": 12,
+          "total": 12,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 4,
+          "total": 7,
+          "pct": 57.14
+        },
+        "method": {
+          "covered": 2,
+          "total": 2,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Bootstrap": {
+        "instruction": {
+          "covered": 67,
+          "total": 113,
+          "pct": 59.29
+        },
+        "branch": {
+          "covered": 6,
+          "total": 12,
+          "pct": 50.0
+        },
+        "line": {
+          "covered": 15,
+          "total": 19,
+          "pct": 78.95
+        },
+        "complexity": {
+          "covered": 4,
+          "total": 9,
+          "pct": 44.44
+        },
+        "method": {
+          "covered": 3,
+          "total": 3,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$Receipt": {
+        "instruction": {
+          "covered": 9,
+          "total": 9,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$Document": {
+        "instruction": {
+          "covered": 27,
+          "total": 27,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/ApiErrors$ErrorBody": {
+        "instruction": {
+          "covered": 18,
+          "total": 18,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$UserStatus": {
+        "instruction": {
+          "covered": 0,
+          "total": 6,
+          "pct": 0.0
+        },
+        "line": {
+          "covered": 0,
+          "total": 1,
+          "pct": 0.0
+        },
+        "complexity": {
+          "covered": 0,
+          "total": 1,
+          "pct": 0.0
+        },
+        "method": {
+          "covered": 0,
+          "total": 1,
+          "pct": 0.0
+        },
+        "class": {
+          "covered": 0,
+          "total": 1,
+          "pct": 0.0
+        }
+      },
+      "dev/coreerp/Models$Line": {
+        "instruction": {
+          "covered": 9,
+          "total": 9,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/BatchModels": {},
+      "dev/coreerp/Models$PurchaseInput": {
+        "instruction": {
+          "covered": 15,
+          "total": 15,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/OpenApiConfig": {
+        "instruction": {
+          "covered": 186,
+          "total": 186,
+          "pct": 100.0
+        },
+        "branch": {
+          "covered": 4,
+          "total": 4,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 45,
+          "total": 45,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 8,
+          "total": 8,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 6,
+          "total": 6,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/BatchController": {
+        "instruction": {
+          "covered": 23,
+          "total": 45,
+          "pct": 51.11
+        },
+        "line": {
+          "covered": 6,
+          "total": 8,
+          "pct": 75.0
+        },
+        "complexity": {
+          "covered": 3,
+          "total": 5,
+          "pct": 60.0
+        },
+        "method": {
+          "covered": 3,
+          "total": 5,
+          "pct": 60.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/BatchModels$Run": {
+        "instruction": {
+          "covered": 30,
+          "total": 30,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$SalesDay": {
+        "instruction": {
+          "covered": 12,
+          "total": 12,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$FlowStats": {
+        "instruction": {
+          "covered": 24,
+          "total": 24,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/SecurityConfig": {
+        "instruction": {
+          "covered": 214,
+          "total": 237,
+          "pct": 90.3
+        },
+        "branch": {
+          "covered": 3,
+          "total": 8,
+          "pct": 37.5
+        },
+        "line": {
+          "covered": 45,
+          "total": 48,
+          "pct": 93.75
+        },
+        "complexity": {
+          "covered": 16,
+          "total": 21,
+          "pct": 76.19
+        },
+        "method": {
+          "covered": 16,
+          "total": 17,
+          "pct": 94.12
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$Stock": {
+        "instruction": {
+          "covered": 9,
+          "total": 9,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      },
+      "dev/coreerp/Models$ProductSales": {
+        "instruction": {
+          "covered": 21,
+          "total": 21,
+          "pct": 100.0
+        },
+        "line": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "complexity": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "method": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        },
+        "class": {
+          "covered": 1,
+          "total": 1,
+          "pct": 100.0
+        }
+      }
+    }
+  }
+}

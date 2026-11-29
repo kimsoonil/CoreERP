@@ -1,0 +1,343 @@
+{
+  "recordedAt": "2026-11-29T03:10:45.084Z",
+  "environment": {
+    "os": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M4",
+    "node": "v24.22.3",
+    "server": "postgres (PostgreSQL) 18.7",
+    "basebackupClient": "pg_basebackup (PostgreSQL) 19.0",
+    "api": "Java 21, Spring Boot, Hikari maximum 12",
+    "scope": "New temporary loopback-only clusters and owned child APIs; NOT production deployment"
+  },
+  "pitr": {
+    "method": "Physical pg_basebackup + archived WAL + named recovery target, promoted NEW cluster",
+    "targetName": "coreerp_before_later_trade",
+    "targetLsn": "0/44F5300",
+    "targetTime": "2026-11-29 12:10:48.577167+09",
+    "tablesCompared": 25,
+    "allTableFingerprintsEqual": true,
+    "earlierCommittedShipmentPresent": true,
+    "laterCommittedOrderAbsent": true,
+    "sourceStockAfterLaterTrade": {
+      "onHand": 13,
+      "reserved": 0
+    },
+    "recoveredStock": {
+      "onHand": 17,
+      "reserved": 0
+    },
+    "restoredApiLogin": true,
+    "restoredApiSalesEqual": true,
+    "measuredRecoveryAndApiMs": 2366.86,
+    "limits": "Local named WAL restore point, same machine/storage; no remote archive or production RPO/RTO claim; physical recovery can advance sequences"
+  },
+  "serverCrash": {
+    "injection": "pg_ctl stop -m immediate (entire PostgreSQL instance) during shipment; SIGKILL owned Java API; restart both",
+    "inFlightStatus": 0,
+    "committedTradeSurvived": true,
+    "uncommittedShipmentRolledBack": true,
+    "stockAfterCrash": {
+      "onHand": 10,
+      "reserved": 3
+    },
+    "oldSessionAfterApiRestart": 401,
+    "reloginAndSameKeyRetry": 200,
+    "stockAfterRetry": {
+      "onHand": 7,
+      "reserved": 0
+    },
+    "recoveryToSuccessfulRetryMs": 42108.03,
+    "crashRecoveryLogObserved": true,
+    "limits": "Service processes on one host, NOT OS power loss, disk corruption, multi-node failover, or operator response time"
+  },
+  "soak": {
+    "configuredMinutes": 15,
+    "actualSeconds": 900.18,
+    "sessions": 8,
+    "readWorkers": 6,
+    "writeWorkers": 2,
+    "readThinkTimeMs": 40,
+    "writeCycleThinkTimeMs": 200,
+    "warmupExcluded": 30,
+    "requests": 147930,
+    "p50Ms": 2.88,
+    "p95Ms": 6.56,
+    "p99Ms": 7.99,
+    "maxMs": 89.67,
+    "statuses": {
+      "200": 147930
+    },
+    "operations": {
+      "products": 40794,
+      "inventory": 40794,
+      "salesReport": 40794,
+      "reserve": 8516,
+      "ship": 8516,
+      "cancelShipment": 8516
+    },
+    "completedReserveShipCancelCycles": 8516,
+    "finalStock": {
+      "onHand": 100000,
+      "reserved": 0
+    },
+    "invalidInventoryRows": 0,
+    "perMinute": [
+      {
+        "minute": 1,
+        "requests": 9810,
+        "p50Ms": 2.69,
+        "p95Ms": 5.99,
+        "p99Ms": 7.8,
+        "maxMs": 25.79,
+        "statuses": {
+          "200": 9810
+        }
+      },
+      {
+        "minute": 2,
+        "requests": 9792,
+        "p50Ms": 3.09,
+        "p95Ms": 6.26,
+        "p99Ms": 7.5,
+        "maxMs": 16.67,
+        "statuses": {
+          "200": 9792
+        }
+      },
+      {
+        "minute": 3,
+        "requests": 9840,
+        "p50Ms": 2.91,
+        "p95Ms": 6.18,
+        "p99Ms": 7.31,
+        "maxMs": 16.45,
+        "statuses": {
+          "200": 9840
+        }
+      },
+      {
+        "minute": 4,
+        "requests": 9832,
+        "p50Ms": 2.86,
+        "p95Ms": 6.37,
+        "p99Ms": 7.51,
+        "maxMs": 18.15,
+        "statuses": {
+          "200": 9832
+        }
+      },
+      {
+        "minute": 5,
+        "requests": 9804,
+        "p50Ms": 3.01,
+        "p95Ms": 6.62,
+        "p99Ms": 7.93,
+        "maxMs": 19.78,
+        "statuses": {
+          "200": 9804
+        }
+      },
+      {
+        "minute": 6,
+        "requests": 9786,
+        "p50Ms": 3.1,
+        "p95Ms": 6.79,
+        "p99Ms": 7.85,
+        "maxMs": 15.78,
+        "statuses": {
+          "200": 9786
+        }
+      },
+      {
+        "minute": 7,
+        "requests": 9826,
+        "p50Ms": 2.89,
+        "p95Ms": 6.54,
+        "p99Ms": 7.76,
+        "maxMs": 26.55,
+        "statuses": {
+          "200": 9826
+        }
+      },
+      {
+        "minute": 8,
+        "requests": 9806,
+        "p50Ms": 2.97,
+        "p95Ms": 6.68,
+        "p99Ms": 7.68,
+        "maxMs": 47.49,
+        "statuses": {
+          "200": 9806
+        }
+      },
+      {
+        "minute": 9,
+        "requests": 9987,
+        "p50Ms": 2.39,
+        "p95Ms": 6.29,
+        "p99Ms": 8.34,
+        "maxMs": 89.67,
+        "statuses": {
+          "200": 9987
+        }
+      },
+      {
+        "minute": 10,
+        "requests": 9976,
+        "p50Ms": 2.71,
+        "p95Ms": 6.43,
+        "p99Ms": 7.7,
+        "maxMs": 19.09,
+        "statuses": {
+          "200": 9976
+        }
+      },
+      {
+        "minute": 11,
+        "requests": 9938,
+        "p50Ms": 2.88,
+        "p95Ms": 6.71,
+        "p99Ms": 8.35,
+        "maxMs": 16.75,
+        "statuses": {
+          "200": 9938
+        }
+      },
+      {
+        "minute": 12,
+        "requests": 9930,
+        "p50Ms": 2.85,
+        "p95Ms": 6.7,
+        "p99Ms": 8.43,
+        "maxMs": 77.57,
+        "statuses": {
+          "200": 9930
+        }
+      },
+      {
+        "minute": 13,
+        "requests": 9906,
+        "p50Ms": 2.92,
+        "p95Ms": 6.89,
+        "p99Ms": 9.93,
+        "maxMs": 30.85,
+        "statuses": {
+          "200": 9906
+        }
+      },
+      {
+        "minute": 14,
+        "requests": 9912,
+        "p50Ms": 2.81,
+        "p95Ms": 6.76,
+        "p99Ms": 8.82,
+        "maxMs": 31.75,
+        "statuses": {
+          "200": 9912
+        }
+      },
+      {
+        "minute": 15,
+        "requests": 9780,
+        "p50Ms": 3.09,
+        "p95Ms": 6.9,
+        "p99Ms": 8.07,
+        "maxMs": 20.34,
+        "statuses": {
+          "200": 9780
+        }
+      },
+      {
+        "minute": 16,
+        "requests": 5,
+        "p50Ms": 2.21,
+        "p95Ms": 4.33,
+        "p99Ms": 4.33,
+        "maxMs": 4.33,
+        "statuses": {
+          "200": 5
+        }
+      }
+    ],
+    "resourceSamples": [
+      {
+        "elapsedSeconds": 60,
+        "javaRssKiB": 360224,
+        "databaseBytes": 21780159
+      },
+      {
+        "elapsedSeconds": 120,
+        "javaRssKiB": 361168,
+        "databaseBytes": 22869695
+      },
+      {
+        "elapsedSeconds": 180,
+        "javaRssKiB": 361872,
+        "databaseBytes": 23934655
+      },
+      {
+        "elapsedSeconds": 240,
+        "javaRssKiB": 362448,
+        "databaseBytes": 24876735
+      },
+      {
+        "elapsedSeconds": 300,
+        "javaRssKiB": 363040,
+        "databaseBytes": 25859775
+      },
+      {
+        "elapsedSeconds": 360,
+        "javaRssKiB": 363216,
+        "databaseBytes": 26769087
+      },
+      {
+        "elapsedSeconds": 420,
+        "javaRssKiB": 363360,
+        "databaseBytes": 27866815
+      },
+      {
+        "elapsedSeconds": 480,
+        "javaRssKiB": 363424,
+        "databaseBytes": 28980927
+      },
+      {
+        "elapsedSeconds": 540,
+        "javaRssKiB": 363568,
+        "databaseBytes": 29972159
+      },
+      {
+        "elapsedSeconds": 600,
+        "javaRssKiB": 363760,
+        "databaseBytes": 30955199
+      },
+      {
+        "elapsedSeconds": 660,
+        "javaRssKiB": 349504,
+        "databaseBytes": 31864511
+      },
+      {
+        "elapsedSeconds": 720,
+        "javaRssKiB": 349712,
+        "databaseBytes": 32757439
+      },
+      {
+        "elapsedSeconds": 780,
+        "javaRssKiB": 349776,
+        "databaseBytes": 33699519
+      },
+      {
+        "elapsedSeconds": 840,
+        "javaRssKiB": 349904,
+        "databaseBytes": 34715327
+      },
+      {
+        "elapsedSeconds": 900,
+        "javaRssKiB": 350032,
+        "databaseBytes": 35698367
+      }
+    ],
+    "rawSamples": "recovery-soak-samples.csv.gz",
+    "limits": "15-minute paced closed-loop local mixed workload; not 24-hour soak, saturation capacity, real concurrent user count, or proof against memory leaks"
+  }
+}

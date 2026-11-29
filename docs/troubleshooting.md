@@ -1,5 +1,9 @@
 # 검증·문제 해결
 
+## HOT 증가가 HTTP 개선을 보장하지 않은 사례
+
+확정 출고 부분 인덱스를 제거하면 상태 UPDATE에 HOT가 가능해지고 표본에서도 증가했습니다. 그러나 같은 날 15분 비교에서 매출 p95와 전체 p50가 악화돼 최종안에서 인덱스를 복원했습니다. 반복 조회·같은 날짜의 집계 버전 중복 갱신을 줄이는 방향으로 수정했습니다. [실패 후보와 최종 측정](soak-write-recovery.md)을 함께 공개합니다. WAL 바이트나 HOT 비율 하나로 전체 API 응답의 인과관계를 결론 내리지 않습니다.
+
 ## 검증 환경
 
 로컬: Java 21 / Node 24 / macOS arm64. Docker 실행기가 없어 일회용 PostgreSQL 18.7의 coreerp_test DB에서 동일 JUnit을 실행했습니다. Docker/Testcontainers 자체의 성공은 GitHub Actions 결과로 구분해 확인합니다. 로컬에서 실행하지 않은 컨테이너 검사를 실행했다고 표시하지 않습니다.

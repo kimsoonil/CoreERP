@@ -1,0 +1,326 @@
+{
+  "conditionsEqual": true,
+  "conditions": {
+    "configuredMinutes": 15,
+    "sessions": 8,
+    "readWorkers": 6,
+    "writeWorkers": 2,
+    "readThinkTimeMs": 40,
+    "writeCycleThinkTimeMs": 200,
+    "warmupExcluded": 30
+  },
+  "environment": {
+    "os": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M4",
+    "node": "v24.19.0",
+    "server": "postgres (PostgreSQL) 18.7",
+    "basebackupClient": "pg_basebackup (PostgreSQL) 19.0",
+    "api": "Java 21, Spring Boot, Hikari maximum 12",
+    "scope": "New temporary loopback-only clusters and owned child APIs; NOT production deployment"
+  },
+  "before": {
+    "all": {
+      "requests": 143481,
+      "p50Ms": 3.46,
+      "p95Ms": 11.23,
+      "p99Ms": 12.13,
+      "maxMs": 74.85
+    },
+    "operations": {
+      "cancelShipment": {
+        "overall": {
+          "requests": 8618,
+          "p50Ms": 2.27,
+          "p95Ms": 3.09,
+          "p99Ms": 3.74,
+          "maxMs": 24.16
+        },
+        "firstMinute": {
+          "requests": 572,
+          "p50Ms": 2.49,
+          "p95Ms": 3.56,
+          "p99Ms": 4.37,
+          "maxMs": 8.36
+        },
+        "lastFullMinute": {
+          "requests": 576,
+          "p50Ms": 2.29,
+          "p95Ms": 2.96,
+          "p99Ms": 3.65,
+          "maxMs": 4.01
+        }
+      },
+      "inventory": {
+        "overall": {
+          "requests": 39209,
+          "p50Ms": 10.16,
+          "p95Ms": 11.95,
+          "p99Ms": 12.76,
+          "maxMs": 74.85
+        },
+        "firstMinute": {
+          "requests": 2680,
+          "p50Ms": 7.78,
+          "p95Ms": 9.8,
+          "p99Ms": 10.75,
+          "maxMs": 17.79
+        },
+        "lastFullMinute": {
+          "requests": 2564,
+          "p50Ms": 10.76,
+          "p95Ms": 12.31,
+          "p99Ms": 13.0,
+          "maxMs": 28.79
+        }
+      },
+      "products": {
+        "overall": {
+          "requests": 39209,
+          "p50Ms": 3.05,
+          "p95Ms": 3.73,
+          "p99Ms": 4.25,
+          "maxMs": 52.44
+        },
+        "firstMinute": {
+          "requests": 2681,
+          "p50Ms": 3.33,
+          "p95Ms": 4.11,
+          "p99Ms": 4.8,
+          "maxMs": 16.41
+        },
+        "lastFullMinute": {
+          "requests": 2564,
+          "p50Ms": 3.16,
+          "p95Ms": 3.82,
+          "p99Ms": 4.21,
+          "maxMs": 22.0
+        }
+      },
+      "reserve": {
+        "overall": {
+          "requests": 8618,
+          "p50Ms": 3.3,
+          "p95Ms": 4.3,
+          "p99Ms": 5.04,
+          "maxMs": 24.21
+        },
+        "firstMinute": {
+          "requests": 572,
+          "p50Ms": 4.0,
+          "p95Ms": 5.21,
+          "p99Ms": 6.35,
+          "maxMs": 24.21
+        },
+        "lastFullMinute": {
+          "requests": 576,
+          "p50Ms": 3.32,
+          "p95Ms": 4.22,
+          "p99Ms": 4.6,
+          "maxMs": 5.07
+        }
+      },
+      "salesReport": {
+        "overall": {
+          "requests": 39209,
+          "p50Ms": 3.76,
+          "p95Ms": 5.95,
+          "p99Ms": 6.58,
+          "maxMs": 44.37
+        },
+        "firstMinute": {
+          "requests": 2680,
+          "p50Ms": 2.44,
+          "p95Ms": 3.34,
+          "p99Ms": 4.79,
+          "maxMs": 15.37
+        },
+        "lastFullMinute": {
+          "requests": 2564,
+          "p50Ms": 5.75,
+          "p95Ms": 6.67,
+          "p99Ms": 7.06,
+          "maxMs": 22.62
+        }
+      },
+      "ship": {
+        "overall": {
+          "requests": 8618,
+          "p50Ms": 2.72,
+          "p95Ms": 4.03,
+          "p99Ms": 4.67,
+          "maxMs": 26.5
+        },
+        "firstMinute": {
+          "requests": 572,
+          "p50Ms": 3.14,
+          "p95Ms": 4.67,
+          "p99Ms": 6.67,
+          "maxMs": 11.62
+        },
+        "lastFullMinute": {
+          "requests": 576,
+          "p50Ms": 2.76,
+          "p95Ms": 4.04,
+          "p99Ms": 4.55,
+          "maxMs": 4.8
+        }
+      }
+    }
+  },
+  "after": {
+    "all": {
+      "requests": 144709,
+      "p50Ms": 4.06,
+      "p95Ms": 7.63,
+      "p99Ms": 9.09,
+      "maxMs": 90.27
+    },
+    "operations": {
+      "cancelShipment": {
+        "overall": {
+          "requests": 8392,
+          "p50Ms": 3.28,
+          "p95Ms": 4.98,
+          "p99Ms": 6.67,
+          "maxMs": 21.41
+        },
+        "firstMinute": {
+          "requests": 562,
+          "p50Ms": 2.93,
+          "p95Ms": 5.1,
+          "p99Ms": 7.12,
+          "maxMs": 9.96
+        },
+        "lastFullMinute": {
+          "requests": 560,
+          "p50Ms": 3.27,
+          "p95Ms": 5.1,
+          "p99Ms": 7.35,
+          "maxMs": 15.27
+        }
+      },
+      "inventory": {
+        "overall": {
+          "requests": 39844,
+          "p50Ms": 5.64,
+          "p95Ms": 8.5,
+          "p99Ms": 9.67,
+          "maxMs": 66.14
+        },
+        "firstMinute": {
+          "requests": 2694,
+          "p50Ms": 4.38,
+          "p95Ms": 7.47,
+          "p99Ms": 8.72,
+          "maxMs": 16.85
+        },
+        "lastFullMinute": {
+          "requests": 2674,
+          "p50Ms": 5.62,
+          "p95Ms": 8.82,
+          "p99Ms": 11.69,
+          "maxMs": 66.14
+        }
+      },
+      "products": {
+        "overall": {
+          "requests": 39845,
+          "p50Ms": 3.72,
+          "p95Ms": 5.89,
+          "p99Ms": 7.01,
+          "maxMs": 66.9
+        },
+        "firstMinute": {
+          "requests": 2695,
+          "p50Ms": 3.38,
+          "p95Ms": 6.02,
+          "p99Ms": 7.16,
+          "maxMs": 11.72
+        },
+        "lastFullMinute": {
+          "requests": 2674,
+          "p50Ms": 3.4,
+          "p95Ms": 5.69,
+          "p99Ms": 8.54,
+          "maxMs": 66.9
+        }
+      },
+      "reserve": {
+        "overall": {
+          "requests": 8392,
+          "p50Ms": 5.8,
+          "p95Ms": 8.51,
+          "p99Ms": 10.51,
+          "maxMs": 90.27
+        },
+        "firstMinute": {
+          "requests": 562,
+          "p50Ms": 5.5,
+          "p95Ms": 8.82,
+          "p99Ms": 11.17,
+          "maxMs": 25.6
+        },
+        "lastFullMinute": {
+          "requests": 560,
+          "p50Ms": 5.53,
+          "p95Ms": 8.38,
+          "p99Ms": 10.61,
+          "maxMs": 90.27
+        }
+      },
+      "salesReport": {
+        "overall": {
+          "requests": 39844,
+          "p50Ms": 3.27,
+          "p95Ms": 5.15,
+          "p99Ms": 6.22,
+          "maxMs": 66.32
+        },
+        "firstMinute": {
+          "requests": 2696,
+          "p50Ms": 2.95,
+          "p95Ms": 5.21,
+          "p99Ms": 6.47,
+          "maxMs": 17.0
+        },
+        "lastFullMinute": {
+          "requests": 2674,
+          "p50Ms": 3.15,
+          "p95Ms": 5.19,
+          "p99Ms": 7.99,
+          "maxMs": 66.32
+        }
+      },
+      "ship": {
+        "overall": {
+          "requests": 8392,
+          "p50Ms": 4.43,
+          "p95Ms": 6.87,
+          "p99Ms": 8.74,
+          "maxMs": 36.2
+        },
+        "firstMinute": {
+          "requests": 562,
+          "p50Ms": 4.18,
+          "p95Ms": 7.22,
+          "p99Ms": 9.47,
+          "maxMs": 10.61
+        },
+        "lastFullMinute": {
+          "requests": 560,
+          "p50Ms": 4.35,
+          "p95Ms": 7.05,
+          "p99Ms": 10.5,
+          "maxMs": 36.2
+        }
+      }
+    }
+  },
+  "overallP95ReductionPct": 32.06,
+  "sourceTraces": {
+    "before": "docs/evidence/recovery-soak.json",
+    "after": "docs/evidence/soak-final/recovery-soak.json"
+  },
+  "limitations": "One chronological run per version on a shared local host; not randomized crossover, confidence interval or production SLA. Paced closed-loop changes completed request/cycle counts."
+}

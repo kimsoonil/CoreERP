@@ -1,0 +1,45 @@
+{
+  "recordedDate": "2026-11-29",
+  "scope": "Local synthetic disposable clusters only; ERP NOT production deployed",
+  "actualChronologicalOrder": [
+    "candidateWithoutIndex",
+    "referenceCurrent",
+    "finalRuntimeDriftExcluded",
+    "final"
+  ],
+  "harnessWorktreeChangesDuringRuns": false,
+  "comparisonDesign": "One chronological 15-minute run per version, not randomized crossover or confidence interval; same paced closed-loop settings; no load-generation changes between runs",
+  "versions": {
+    "candidateWithoutIndex": {
+      "codeCommit": "d67fcaa54c67260861aa4403fdd76872a0785f91",
+      "harnessBlob": "aaa2e8ad79bbc0cfb0779e1910f8925d92c39007",
+      "seedBlob": "e251f9bb4960ea23e78af52f8326aa17c3a411a7",
+      "result": "soak-balanced/recovery-soak.json",
+      "jarSha256": null,
+      "jarSha256Note": "Candidate jar overwritten by subsequent clean verify; exact jar hash not recorded. Public source commit and retained request trace available."
+    },
+    "referenceCurrent": {
+      "codeCommit": "6aa7e4d569e29578ee44d889297acee39e8eb1d2",
+      "harnessBlob": "aaa2e8ad79bbc0cfb0779e1910f8925d92c39007",
+      "seedBlob": "e251f9bb4960ea23e78af52f8326aa17c3a411a7",
+      "result": "soak-reference-current/recovery-soak.json",
+      "jarSha256": "e870c9c353c462a6e90ccd65e0e99b857e056135ccf9f887748a0fdc5a9e3322"
+    },
+    "final": {
+      "codeCommit": "52d50b0bbca59ae52d17dc5de1b64c3649ac910a",
+      "harnessBlob": "aaa2e8ad79bbc0cfb0779e1910f8925d92c39007",
+      "seedBlob": "e251f9bb4960ea23e78af52f8326aa17c3a411a7",
+      "result": "soak-final/recovery-soak.json",
+      "jarSha256": "2bdf123031c55d00a9867f0786475cd1025bab67e9468cc4a516ab82bad188e1"
+    },
+    "finalRuntimeDriftExcluded": {
+      "codeCommit": "52d50b0bbca59ae52d17dc5de1b64c3649ac910a",
+      "harnessBlob": "aaa2e8ad79bbc0cfb0779e1910f8925d92c39007",
+      "seedBlob": "e251f9bb4960ea23e78af52f8326aa17c3a411a7",
+      "result": "soak-final-runtime-drift/recovery-soak.json",
+      "jarSha256": "2bdf123031c55d00a9867f0786475cd1025bab67e9468cc4a516ab82bad188e1",
+      "excludedFromEqualConditionComparison": true,
+      "reason": "Load generator resolved Node v24.22.3 instead of reference v24.19.0; strict comparison rejected it. Rerun final with explicit v24.19.0 executable."
+    }
+  }
+}
