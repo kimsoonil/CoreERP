@@ -18,13 +18,30 @@ public class ReportService {
     var dates = range(from, to);
     if (!Set.of("day", "month").contains(unit))
       throw new BusinessException(HttpStatus.BAD_REQUEST, "INVALID_UNIT", "day 또는 month만 지원합니다.");
-    return Map.of(
-        "periods",
-        db.salesByPeriod(dates[0], dates[1], unit),
-        "products",
-        db.productSales(dates[0], dates[1]),
-        "customers",
-        db.customerSales(dates[0], dates[1]));
+    var periods = new ArrayList<Models.SalesDay>();
+    var products = new ArrayList<Models.ProductSales>();
+    var customers = new ArrayList<Models.CustomerSales>();
+    for (var row : db.salesReport(dates[0], dates[1], unit)) {
+      switch (row.bucket()) {
+        case "period" ->
+            periods.add(new Models.SalesDay(row.period(), row.amount(), row.shipments()));
+        case "product" ->
+            products.add(
+                new Models.ProductSales(
+                    row.productId(),
+                    row.sku(),
+                    row.name(),
+                    row.quantity(),
+                    row.amount(),
+                    row.rank()));
+        case "customer" ->
+            customers.add(
+                new Models.CustomerSales(
+                    row.customerId(), row.name(), row.quantity(), row.amount()));
+        default -> throw new IllegalStateException("Unknown sales aggregate bucket");
+      }
+    }
+    return Map.of("periods", periods, "products", products, "customers", customers);
   }
 
   public Object flows(LocalDate f, LocalDate t) {

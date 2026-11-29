@@ -305,6 +305,11 @@ public interface CoreMapper {
           + " coalesce(sum(reserved),0) FROM coreerp.inventory) AS reserved")
   Map<String, Object> overview();
 
+  List<SalesAggregateRow> salesReport(
+      @Param("from") OffsetDateTime from,
+      @Param("to") OffsetDateTime to,
+      @Param("unit") String unit);
+
   List<SalesDay> salesByPeriod(
       @Param("from") OffsetDateTime from,
       @Param("to") OffsetDateTime to,

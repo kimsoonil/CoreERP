@@ -115,6 +115,40 @@
       AND s.created_at &gt;= #{from}
       AND s.created_at &lt; #{to}
   </sql>
+ <!-- One statement/snapshot and one materialized source scan for all three report sections. -->
+ <select id="salesReport" resultType="dev.coreerp.Models$SalesAggregateRow">
+    WITH lines AS MATERIALIZED (
+      SELECT s.id shipment_id, s.created_at, o.customer_id, si.product_id,
+             si.quantity, oi.unit_price
+      <include refid="confirmedLines" />
+    ), periods AS (
+      SELECT to_char(date_trunc(#{unit},created_at AT TIME ZONE 'Asia/Seoul'),'YYYY-MM-DD') period,
+             sum(unit_price*quantity)::text amount, count(DISTINCT shipment_id) shipments
+      FROM lines GROUP BY 1
+    ), totals AS (
+      SELECT product_id,sum(quantity)::bigint quantity,sum(unit_price*quantity) amount
+      FROM lines GROUP BY product_id
+    ), ranked AS (
+      SELECT t.*,dense_rank() OVER(ORDER BY amount DESC) rank FROM totals t
+    ), products AS (
+      SELECT t.*,p.sku,p.name FROM ranked t JOIN coreerp.products p ON p.id=t.product_id
+      ORDER BY rank,product_id LIMIT 100
+    ), customers AS (
+      SELECT l.customer_id,c.name,sum(l.quantity)::bigint quantity,sum(l.unit_price*l.quantity) amount
+      FROM lines l JOIN coreerp.customers c ON c.id=l.customer_id
+      GROUP BY l.customer_id,c.name ORDER BY amount DESC,l.customer_id LIMIT 100
+    )
+    SELECT 'period'::text bucket,row_number() OVER(ORDER BY period) position,period,
+           NULL::bigint product_id,NULL::text sku,NULL::text name,NULL::bigint quantity,
+           amount,NULL::bigint rank,shipments,NULL::bigint customer_id FROM periods
+    UNION ALL
+    SELECT 'product',row_number() OVER(ORDER BY rank,product_id),NULL,product_id,sku,name,
+           quantity,amount::text,rank,NULL,NULL FROM products
+    UNION ALL
+    SELECT 'customer',row_number() OVER(ORDER BY amount DESC,customer_id),NULL,NULL,NULL,name,
+           quantity,amount::text,NULL,NULL,customer_id FROM customers
+    ORDER BY bucket,position
+ </select>
  <select id="salesByPeriod" resultType="dev.coreerp.Models$SalesDay">
     SELECT to_char(date_trunc(#{unit}, s.created_at AT TIME ZONE 'ASIA/SEOUL'), 'YYYY-MM-DD') period,
            sum(oi.unit_price*si.quantity)::text amount,

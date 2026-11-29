@@ -432,6 +432,59 @@ class CoreIntegrationTest extends PostgresTestSupport {
   }
 
   @Test
+  void singleSnapshotReportMatchesReferenceQueriesAndLargeAmountAfterCancellation() {
+    var items = new ArrayList<Line>();
+    for (int i = 0; i < 10; i++) {
+      long p = product("LARGE-" + i, 1000000);
+      masters.product("admin", p, new ProductInput("LARGE-" + i, "대금액 " + i, 1000000000, 5));
+      items.add(new Line(p, 1000000));
+    }
+    long order =
+        business.createSale("sales", new SalesInput(UUID.randomUUID(), warehouse, customer, items));
+    business.ship("warehouse", order, new RequestKey(UUID.randomUUID()));
+    sql.update(
+        "UPDATE coreerp.shipments SET created_at='2026-02-28T15:00:00Z' WHERE sales_order_id=?",
+        order);
+    var from = LocalDate.of(2026, 3, 1);
+    var start = OffsetDateTime.parse("2026-03-01T00:00:00+09:00");
+    var end = start.plusDays(1);
+    for (String unit : List.of("day", "month")) {
+      var actual = reports.sales(from, from, unit);
+      assertEquals(db.salesByPeriod(start, end, unit), actual.get("periods"));
+      assertEquals(db.productSales(start, end), actual.get("products"));
+      assertEquals(db.customerSales(start, end), actual.get("customers"));
+      assertEquals(
+          "10000000000000000", ((List<SalesDay>) actual.get("periods")).getFirst().amount());
+    }
+    assertEquals(
+        List.of(), reports.sales(from.minusDays(1), from.minusDays(1), "day").get("periods"));
+    business.cancelShipment("warehouse", order);
+    var empty = reports.sales(from, from, "day");
+    assertEquals(List.of(), empty.get("periods"));
+    assertEquals(List.of(), empty.get("products"));
+    assertEquals(List.of(), empty.get("customers"));
+  }
+
+  @Test
+  void singleSnapshotReportPreservesTop100TiesAndCustomerTotal() {
+    var items = new ArrayList<Line>();
+    for (int i = 0; i < 105; i++) items.add(new Line(product("TOP-" + i, 1), 1));
+    for (var batch : List.of(items.subList(0, 100), items.subList(100, 105))) {
+      long order =
+          business.createSale(
+              "sales", new SalesInput(UUID.randomUUID(), warehouse, customer, batch));
+      business.ship("warehouse", order, new RequestKey(UUID.randomUUID()));
+    }
+    var date = LocalDate.now(ZoneId.of("Asia/Seoul"));
+    var start = date.atStartOfDay(ZoneId.of("Asia/Seoul")).toOffsetDateTime();
+    var actual = reports.sales(date, date, "day");
+    assertEquals(db.productSales(start, start.plusDays(1)), actual.get("products"));
+    assertEquals(100, ((List<?>) actual.get("products")).size());
+    assertEquals(105, ((List<CustomerSales>) actual.get("customers")).getFirst().quantity());
+    assertEquals("105000", ((List<SalesDay>) actual.get("periods")).getFirst().amount());
+  }
+
+  @Test
   void aggregateMatchesTransactionsAndKstBoundary() {
     long p = product("A", 30), first = sale(p, 3), second = sale(p, 4);
     business.ship("warehouse", first, new RequestKey(UUID.randomUUID()));

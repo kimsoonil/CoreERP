@@ -18,16 +18,12 @@ class ReportServiceTest {
     var date = LocalDate.of(2026, 1, 1);
     var from = OffsetDateTime.parse("2026-01-01T00:00:00+09:00");
     var to = OffsetDateTime.parse("2026-01-02T00:00:00+09:00");
-    when(db.salesByPeriod(from, to, "day")).thenReturn(List.of());
-    when(db.productSales(from, to)).thenReturn(List.of());
-    when(db.customerSales(from, to)).thenReturn(List.of());
+    when(db.salesReport(from, to, "day")).thenReturn(List.of());
     var report = service.sales(date, date, "day");
     assertEquals(List.of(), report.get("periods"));
     assertEquals(List.of(), report.get("products"));
     assertEquals(List.of(), report.get("customers"));
-    verify(db).salesByPeriod(from, to, "day");
-    verify(db).productSales(from, to);
-    verify(db).customerSales(from, to);
+    verify(db).salesReport(from, to, "day");
     verifyNoMoreInteractions(db);
   }
 
@@ -35,7 +31,7 @@ class ReportServiceTest {
   void leapYear366DaysAreAcceptedWithoutClippingMonthRange() {
     service.sales(LocalDate.of(2024, 1, 1), LocalDate.of(2024, 12, 31), "month");
     verify(db)
-        .salesByPeriod(
+        .salesReport(
             OffsetDateTime.parse("2024-01-01T00:00:00+09:00"),
             OffsetDateTime.parse("2025-01-01T00:00:00+09:00"),
             "month");

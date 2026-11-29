@@ -98,6 +98,19 @@ public final class Models {
   public record UserView(
       long id, String username, String status, OffsetDateTime lastLoginAt, List<String> roles) {}
 
+  public record SalesAggregateRow(
+      String bucket,
+      long position,
+      String period,
+      Long productId,
+      String sku,
+      String name,
+      Long quantity,
+      String amount,
+      Long rank,
+      Long shipments,
+      Long customerId) {}
+
   public record SalesDay(String period, String amount, long shipments) {}
 
   public record ProductSales(
