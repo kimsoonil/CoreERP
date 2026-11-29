@@ -241,6 +241,9 @@ public interface CoreMapper {
           + " sales_order_id=#{id}")
   void cancelShipment(long id);
 
+  @Select("SELECT status FROM coreerp.users WHERE username=#{username}")
+  String accountStatus(String username);
+
   @Select("SELECT * FROM coreerp.users WHERE username=#{username}")
   Account account(String username);
 

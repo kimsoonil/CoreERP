@@ -103,8 +103,8 @@ public class SecurityConfig {
               throws ServletException, IOException {
             var a = SecurityContextHolder.getContext().getAuthentication();
             if (a != null && a.isAuthenticated() && !a.getName().equals("anonymousUser")) {
-              var u = db.account(a.getName());
-              if (u == null || !u.status().equals("ACTIVE")) {
+              var status = db.accountStatus(a.getName());
+              if (!"ACTIVE".equals(status)) {
                 SecurityContextHolder.clearContext();
                 var session = q.getSession(false);
                 if (session != null) session.invalidate();

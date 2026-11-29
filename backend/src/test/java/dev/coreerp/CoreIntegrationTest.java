@@ -485,6 +485,41 @@ class CoreIntegrationTest extends PostgresTestSupport {
   }
 
   @Test
+  void headerRevisionMarksSameDateOnceAndBothDatesWhenMoved() {
+    long p = product("REVISION", 5), order = sale(p, 1);
+    business.ship("warehouse", order, new RequestKey(UUID.randomUUID()));
+    var today = LocalDate.now(ZoneId.of("Asia/Seoul"));
+    long version =
+        sql.queryForObject(
+            "SELECT version FROM coreerp.daily_summary_sources WHERE business_date=?",
+            Long.class,
+            today);
+    sql.update("UPDATE coreerp.shipments SET cancelled_at=now() WHERE sales_order_id=?", order);
+    assertEquals(
+        version + 1,
+        sql.queryForObject(
+            "SELECT version FROM coreerp.daily_summary_sources WHERE business_date=?",
+            Long.class,
+            today));
+    sql.update(
+        "UPDATE coreerp.shipments SET created_at=? WHERE sales_order_id=?",
+        today.minusDays(1).atStartOfDay(ZoneId.of("Asia/Seoul")).toOffsetDateTime(),
+        order);
+    assertEquals(
+        version + 2,
+        sql.queryForObject(
+            "SELECT version FROM coreerp.daily_summary_sources WHERE business_date=?",
+            Long.class,
+            today));
+    assertEquals(
+        1L,
+        sql.queryForObject(
+            "SELECT version FROM coreerp.daily_summary_sources WHERE business_date=?",
+            Long.class,
+            today.minusDays(1)));
+  }
+
+  @Test
   void aggregateMatchesTransactionsAndKstBoundary() {
     long p = product("A", 30), first = sale(p, 3), second = sale(p, 4);
     business.ship("warehouse", first, new RequestKey(UUID.randomUUID()));
