@@ -7,8 +7,12 @@ export default function Login({ done }: { done: (u: User) => void }) {
   const {
       register,
       handleSubmit,
-      formState: { isSubmitting },
-    } = useForm<{ username: string; password: string }>(),
+      setValue,
+      formState: { isSubmitting, errors },
+    } = useForm<{ username: string; password: string }>({
+      defaultValues: { username: "admin", password: "" },
+      mode: "onBlur",
+    }),
     [error, setError] = useState<unknown>(null);
   return (
     <main className="login">
@@ -41,14 +45,38 @@ export default function Login({ done }: { done: (u: User) => void }) {
             <TextField
               label="아이디"
               autoComplete="username"
-              {...register("username", { required: true })}
+              slotProps={{ htmlInput: { maxLength: 40, autoCapitalize: "none", spellCheck: false } }}
+              error={!!errors.username}
+              helperText={errors.username?.message || "영문·숫자·밑줄(_), 하이픈(-) · 최대 40자"}
+              {...register("username", {
+                required: "아이디를 입력해 주세요.",
+                maxLength: { value: 40, message: "아이디는 최대 40자입니다." },
+                pattern: { value: /^[A-Za-z0-9_-]+$/, message: "아이디는 영문·숫자·밑줄·하이픈만 사용할 수 있습니다." },
+              })}
+              onInput={(e) => {
+                if (!(e.nativeEvent as InputEvent).isComposing) {
+                  const input = e.target as HTMLInputElement;
+                  setValue("username", input.value.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40), { shouldValidate: true });
+                }
+              }}
+              onCompositionEnd={(e) => setValue("username", (e.target as HTMLInputElement).value.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40), { shouldValidate: true })}
               required
             />
             <TextField
               label="비밀번호"
               type="password"
               autoComplete="current-password"
-              {...register("password", { required: true })}
+              slotProps={{ htmlInput: { maxLength: 72, autoCapitalize: "none", spellCheck: false } }}
+              error={!!errors.password}
+              helperText={errors.password?.message || "영문 입력 상태를 확인하세요. 최대 72바이트 · 브라우저 자동 완성 지원"}
+              {...register("password", {
+                required: "비밀번호를 입력해 주세요.",
+                maxLength: { value: 72, message: "비밀번호는 최대 72자입니다." },
+                validate: {
+                  korean: (v) => !/[\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\uac00-\ud7af\ud7b0-\ud7ff]/u.test(v) || "비밀번호에 한글이 포함되어 있습니다. 영문 입력 상태를 확인해 주세요.",
+                  bytes: (v) => new TextEncoder().encode(v).length <= 72 || "비밀번호는 UTF-8 기준 최대 72바이트입니다.",
+                },
+              })}
               required
             />
             <ErrorNotice error={error} />

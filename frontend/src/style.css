@@ -303,3 +303,32 @@ input {
     font-size: 13px !important;
   }
 }
+
+/* Task-oriented navigation and denser operational surfaces. */
+.sidebar { padding-top: 24px; padding-bottom: 16px; }
+.sidebar nav { margin-top: 22px; gap: 4px; }
+.menu-label { margin: 16px 12px 6px; font-size: 11px; letter-spacing: .06em; font-weight: 650; }
+.sidebar nav a { padding: 9px 12px; font-size: 13px; }
+.nav-group { display: grid; gap: 2px; }
+.account { margin-top: 24px; }
+.topbar strong { color: #203e51; font-weight: 650; }
+.metric-card { position: relative; overflow: hidden; }
+.metric-warning { border-top: 3px solid #b86b13 !important; }
+.workflow-panel { background: #fff; }
+.workflow-steps { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; }
+.workflow-steps li { border-left: 3px solid #b4c9d5; padding: 4px 12px; }
+.workflow-steps strong { font-size: 14px; display: block; color: #234d63; }
+.workflow-steps span { display: block; font-size: 12px; color: #627685; margin-top: 7px; line-height: 1.6; }
+.skip-link { position: fixed; left: 12px; top: -80px; z-index: 2000; background: #fff; color: #174e67; padding: 12px 20px; border: 2px solid #174e67; }
+.skip-link:focus { top: 12px; }
+a:focus-visible { outline: 3px solid #d59535; outline-offset: 3px; }
+.MuiDataGrid-cell { font-variant-numeric: tabular-nums; }
+@media (max-width: 800px) {
+ .sidebar nav { display: flex; gap: 8px; margin-top: 16px; }
+ .nav-group { display: flex; flex-shrink: 0; border-right: 1px solid #3c5263; padding-right: 8px; }
+ .nav-group:last-child { border: 0; }
+ .account { margin-top: 0; }
+ .workflow-steps { grid-template-columns: 1fr 1fr; }
+ .topbar { gap: 12px; line-height: 1.8; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }

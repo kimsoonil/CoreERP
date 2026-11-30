@@ -72,7 +72,8 @@ it("로그인 성공 시 이전 계정 캐시를 비우고 업무 화면으로 �
   client.setQueryData(["private-old"], { secret: "test fixture" });
   mount();
   const user = userEvent.setup();
-  await user.type(await screen.findByLabelText(/아이디/), "sales");
+  await user.clear(await screen.findByLabelText(/아이디/));
+  await user.type(screen.getByLabelText(/아이디/), "sales");
   await user.type(screen.getByLabelText(/^비밀번호/), "test-password");
   await user.click(screen.getByRole("button", { name: "로그인" }));
   expect(
@@ -145,7 +146,7 @@ it("로그아웃 실패 시 세션을 유지하고 성공 재시도 후 캐시�
 it("알 수 없는 경로는 업무 현황으로 이동하고 상품·재고·보고서·이력 메뉴를 연다", async () => {
   mount("/unknown-route");
   expect(
-    await screen.findByText("문서와 재고를 함께 확인합니다."),
+    await screen.findByText("업무 처리 순서"),
   ).toBeVisible();
   const user = userEvent.setup();
   for (const [menu, heading] of [

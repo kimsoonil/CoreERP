@@ -1,5 +1,5 @@
 import { useEffect, useState, lazy, Suspense } from "react";
-import { Routes, Route, NavLink, Navigate } from "react-router-dom";
+import { Routes, Route, NavLink, Navigate, useLocation } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { Box, Button, Typography, Alert } from "@mui/material";
 import {
@@ -89,7 +89,15 @@ const menu = [
     roles: ["ADMIN"],
   },
 ];
+const menuGroups = [
+  { name: "현황", paths: ["/"] },
+  { name: "구매 · 판매", paths: ["/purchases", "/sales"] },
+  { name: "상품 · 재고", paths: ["/products", "/inventory", "/warehouses", "/movements"] },
+  { name: "거래처", paths: ["/suppliers", "/customers"] },
+  { name: "분석 · 운영", paths: ["/reports", "/flows", "/batches", "/audits", "/users"] },
+];
 export default function App() {
+  const location = useLocation();
   const [user, setUser] = useState<User | null>(null),
     [ready, setReady] = useState(false),
     [logoutError, setLogoutError] = useState(""),
@@ -122,20 +130,20 @@ export default function App() {
   };
   return (
     <div className="shell">
+      <a className="skip-link" href="#main-content">본문 바로가기</a>
       <aside className="sidebar">
         <NavLink to="/" className="brand">
           CoreERP<small>ERP · SCM 통합관리</small>
         </NavLink>
-        <p className="menu-label">WORKSPACE</p>
         <nav aria-label="주 메뉴">
-          {menu
-            .filter((m) => !m.roles.length || can(user, ...(m.roles as Role[])))
-            .map((m) => (
-              <NavLink key={m.path} to={m.path} end>
-                <m.icon fontSize="small" />
-                {m.name}
-              </NavLink>
-            ))}
+          {menuGroups.map((group) => {
+            const items = group.paths.map((path) => menu.find((m) => m.path === path)!)
+              .filter((m) => !m.roles.length || can(user, ...(m.roles as Role[])));
+            return items.length > 0 && <div className="nav-group" key={group.name}>
+              <p className="menu-label">{group.name}</p>
+              {items.map((m) => <NavLink key={m.path} to={m.path} end><m.icon fontSize="small" />{m.name}</NavLink>)}
+            </div>;
+          })}
         </nav>
         <div className="account">
           <strong>{user.username}</strong>
@@ -157,9 +165,9 @@ export default function App() {
           </Button>
         </div>
       </aside>
-      <main className="content">
+      <main className="content" id="main-content" tabIndex={-1}>
         <header className="topbar">
-          <span>통합 업무관리</span>
+          <span>통합 업무관리 <span aria-hidden="true"> / </span><strong>{menu.find((m) => m.path === location.pathname)?.name || "업무 화면"}</strong></span>
           <span>{today()} · KST</span>
         </header>
         {logoutError && <Alert severity="error">{logoutError}</Alert>}

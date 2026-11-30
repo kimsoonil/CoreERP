@@ -49,7 +49,7 @@ export function Heading({
       <Typography variant="overline" color="text.secondary">
         COREERP / WORKSPACE
       </Typography>
-      <Typography variant="h4" sx={{ my: 1 }}>
+      <Typography component="h1" variant="h4" sx={{ my: 1 }}>
         {title}
       </Typography>
       <Typography color="text.secondary">{description}</Typography>

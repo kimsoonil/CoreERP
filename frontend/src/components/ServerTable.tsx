@@ -39,6 +39,15 @@ export default function ServerTable<T extends GridValidRowModel>({
         paginationModel={page}
         onPaginationModelChange={setPage}
         pageSizeOptions={[25, 50, 100]}
+        density="compact"
+        disableColumnSorting
+        disableColumnFilter
+        localeText={{
+          noRowsLabel: "조회된 데이터가 없습니다.",
+          noResultsOverlayLabel: "검색 조건에 맞는 데이터가 없습니다.",
+          paginationRowsPerPage: "페이지당 행:",
+          paginationDisplayedRows: ({ from, to, count }) => `${from.toLocaleString()}–${to.toLocaleString()} / ${count.toLocaleString()}건`,
+        }}
         disableRowSelectionOnClick
         getRowId={rowId}
         sx={{ height: 570 }}
