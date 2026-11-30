@@ -1,8 +1,8 @@
 # Free owner demo update (2026-11-30)
 
-User selected Netlify + Render Free + a NEW Neon Free PostgreSQL project. No paid resources or upgrades are authorized. The reviewed blueprint now uses `plan: free`; no Render database is created. First-time GitHub/service authorization is pending. Existing game data is not connected. The pricing proposal below is historical and NOT the selected plan.
+User selected Netlify + Render Free + a NEW Neon Free PostgreSQL project. No paid resources or upgrades are authorized. The reviewed blueprint now uses `plan: free`; no Render database is created. Deployment completed and verified; see [actual deployment evidence](deployment-free.md). Existing game data is not connected. The pricing proposal below is historical and NOT the selected plan.
 
-The frontend probes only `/api/health`, with a bounded wait and a manual retry screen for sleeping servers. It never replays order/shipment POST requests to warm up a server. React 65 tests passed; local line coverage is 96.01% (386/402). Actual remote behavior must still be verified after account connection.
+The frontend probes only `/api/health`, with a bounded wait and a manual retry screen for sleeping servers. It never replays order/shipment POST requests to warm up a server. React 65 tests passed; local line coverage is 96.01% (386/402). Remote purchase/receipt/shipment/cancellation, batch rerun and service restart have now been verified.
 
 ---
 

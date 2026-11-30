@@ -1,0 +1,64 @@
+{
+  "recordedAt": "2026-11-30T10:11:03.052Z",
+  "scope": "Unauthenticated HTTP checks; no credentials, cookies or CSRF tokens recorded",
+  "checks": [
+    {
+      "origin": "https://coreerp-owner-api.onrender.com",
+      "path": "/api/health",
+      "status": 200,
+      "expected": 200,
+      "contentType": "application/json"
+    },
+    {
+      "origin": "https://coreerp-owner-api.onrender.com",
+      "path": "/api/products",
+      "status": 401,
+      "expected": 401,
+      "contentType": "application/json;charset=UTF-8"
+    },
+    {
+      "origin": "https://coreerp-owner-api.onrender.com",
+      "path": "/v3/api-docs",
+      "status": 401,
+      "expected": 401,
+      "contentType": "application/json;charset=UTF-8"
+    },
+    {
+      "origin": "https://coreerp-owner-api.onrender.com",
+      "path": "/api/auth/csrf",
+      "status": 200,
+      "sessionCookieSecure": true,
+      "sessionCookieHttpOnly": true,
+      "sessionCookieSameSiteLax": true
+    },
+    {
+      "origin": "https://coreerp-soonil.netlify.app",
+      "path": "/api/health",
+      "status": 200,
+      "expected": 200,
+      "contentType": "application/json"
+    },
+    {
+      "origin": "https://coreerp-soonil.netlify.app",
+      "path": "/api/products",
+      "status": 401,
+      "expected": 401,
+      "contentType": "application/json;charset=UTF-8"
+    },
+    {
+      "origin": "https://coreerp-soonil.netlify.app",
+      "path": "/v3/api-docs",
+      "status": 200,
+      "expected": 200,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "origin": "https://coreerp-soonil.netlify.app",
+      "path": "/api/auth/csrf",
+      "status": 200,
+      "sessionCookieSecure": true,
+      "sessionCookieHttpOnly": true,
+      "sessionCookieSameSiteLax": true
+    }
+  ]
+}

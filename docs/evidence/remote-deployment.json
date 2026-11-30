@@ -1,0 +1,84 @@
+{
+  "verifiedAt": "2026-11-30",
+  "frontend": "https://coreerp-soonil.netlify.app/",
+  "api": "https://coreerp-owner-api.onrender.com",
+  "backendCommit": "4e56ba98b5b4113b9f3b863b216f1a56a9e07a05",
+  "frontendCommit": "08235ad5832619e8247439d6867de51de7a51d44",
+  "access": "Owner authentication required for ERP APIs; login shell public",
+  "status": "Free owner demo verified; business production pending",
+  "hosting": {
+    "frontend": "Netlify Free Legacy manual ZIP",
+    "api": "Render Free Singapore",
+    "database": "Dedicated Neon Free PostgreSQL 18 Singapore; direct TLS connection"
+  },
+  "verification": {
+    "purchase": {
+      "id": 121,
+      "quantity": 10,
+      "partialReceipts": [
+        4,
+        6
+      ]
+    },
+    "sales": {
+      "id": 96,
+      "quantity": 3,
+      "unitPrice": 1000
+    },
+    "inventorySequence": [
+      [
+        10,
+        0,
+        10
+      ],
+      [
+        10,
+        3,
+        7
+      ],
+      [
+        7,
+        0,
+        7
+      ],
+      [
+        10,
+        0,
+        10
+      ]
+    ],
+    "inventoryColumns": [
+      "onHand",
+      "reserved",
+      "available"
+    ],
+    "novemberSales": {
+      "before": 8480000,
+      "afterShipment": 8483000,
+      "afterCancellation": 8480000
+    },
+    "november30Sales": {
+      "before": 166000,
+      "afterShipment": 169000,
+      "afterCancellation": 166000
+    },
+    "dailyBatch": {
+      "date": "2026-11-29",
+      "salesAmount": 184000,
+      "shipments": 3,
+      "first": "COMPLETED",
+      "second": "SKIPPED",
+      "sourceVersion": 1,
+      "summaryVersion": 1
+    },
+    "renderProcessRestart": "Owner login, inventory and batch history persisted after actual service restart",
+    "accounts": "Only admin account present"
+  },
+  "limitations": [
+    "No paid resources created",
+    "Free tier sleep and usage limits apply",
+    "No remote load, failure injection, physical server recovery or PITR test in this deployment",
+    "Historical local benchmarks are not cloud performance measurements",
+    "Existing game and Supabase data untouched"
+  ]
+}

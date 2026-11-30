@@ -1,6 +1,6 @@
 # Netlify 프런트엔드와 Java API 연결
 
-현재 상태: 배포 설정과 로컬 빌드 검증 완료, **실제 Java 서버·전용 PostgreSQL 미연결 / ERP 운영 배포 전**. Netlify 로그인만으로 Spring Boot와 DB가 생성되지는 않습니다. 프런트만 배포된 상태를 정상 ERP 데모로 표시하지 않습니다.
+현재 상태(2026-11-30): **Netlify + Render Free + 전용 Neon Free 연결·원격 업무 검증 완료 / 소유자 전용 무료 데모 / 업무용 운영 배포 전**. [실제 접속·검증 기록](deployment-free.md).
 
 ## 연결 구조
 

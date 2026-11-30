@@ -2,11 +2,11 @@
 
 구매 발주부터 부분 입고, 창고별 재고, 판매 주문과 출고까지 연결한 **개인 개발 프로젝트**입니다. Java·SQL·업무 로직·운영 검증을 중심으로 만들었습니다. 회사 소스·실제 고객 데이터는 사용하지 않습니다.
 
-기존 `flow-ledger`의 재고 잠금·멱등 요청·세션 보안 설계를 참고해 새 모노레포에서 확장했습니다. 기존 저장소, 게임 DB, 운영 배포본은 수정하지 않았습니다. **MVP 로컬 실행과 자동 테스트를 제공하며, 외부 운영 서버에는 배포하지 않았습니다.**
+기존 `flow-ledger`의 재고 잠금·멱등 요청·세션 보안 설계를 참고해 새 모노레포에서 확장했습니다. 기존 저장소, 게임 DB, 운영 배포본은 수정하지 않았습니다. **소유자 전용 무료 데모를 배포했으며, 업무용 운영 배포 전입니다.**
 
-## Owner-only deployment preparation
+## 소유자 전용 무료 데모
 
-[Owner access and cost review](docs/deployment-owner-plan.md): owner policy and local packaged startup verified; no paid service or remote database created yet.
+[CoreERP 접속](https://coreerp-soonil.netlify.app/) · [실제 배포·업무 검증 기록](docs/deployment-free.md). Netlify + Render Free + 새 Neon Free DB를 사용합니다. 로그인 화면은 공개되며 ERP API는 소유자만 접근합니다. Java 62·React 65·Playwright 4개 통과, CI 5개 작업 성공. 무료 휴면·사용량 제한이 있으며 **업무용 운영 배포 전**입니다.
 
 ## 빠르게 살펴보기
 
