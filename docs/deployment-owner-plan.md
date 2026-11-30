@@ -1,3 +1,11 @@
+# Free owner demo update (2026-11-30)
+
+User selected Netlify + Render Free + a NEW Neon Free PostgreSQL project. No paid resources or upgrades are authorized. The reviewed blueprint now uses `plan: free`; no Render database is created. First-time GitHub/service authorization is pending. Existing game data is not connected. The pricing proposal below is historical and NOT the selected plan.
+
+The frontend probes only `/api/health`, with a bounded wait and a manual retry screen for sleeping servers. It never replays order/shipment POST requests to warm up a server. React 65 tests passed; local line coverage is 96.01% (386/402). Actual remote behavior must still be verified after account connection.
+
+---
+
 # 소유자 전용 원격 배포 준비
 
 2026-11-29. **비용 확인 대기 / 원격 서비스 미생성 / 운영 배포 전.**

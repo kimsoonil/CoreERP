@@ -5,6 +5,7 @@
 
 [build.environment]
   NODE_VERSION = "24.19.0"
+  VITE_SERVER_WAKE = "true"
 
 [[headers]]
   for = "/*"

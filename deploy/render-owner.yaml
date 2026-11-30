@@ -1,10 +1,10 @@
-# REVIEW ONLY: creating this paid service requires explicit cost approval.
+# Free-only owner demo. Never upgrade this service without explicit cost approval.
 # Existing game/Supabase data is never referenced. Neon is a NEW dedicated DB.
 services:
   - type: web
     name: coreerp-owner-api
     runtime: docker
-    plan: starter
+    plan: free
     region: singapore
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
