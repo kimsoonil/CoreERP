@@ -17,18 +17,10 @@ export default function Login({ done }: { done: (u: User) => void }) {
   return (
     <main className="login">
       <section>
-        <Typography variant="overline">CoreERP · ERP & SCM</Typography>
-        <Typography
-          variant="h3"
-          sx={{ fontWeight: 700, my: 3, lineHeight: 1.45 }}
-        >
-          구매부터 출고까지,
-          <br />
-          업무의 흐름을 잇습니다.
-        </Typography>
-        <Typography color="text.secondary" sx={{ mb: 4 }}>
-          발주·입고·재고·판매를 한 작업공간에서 관리합니다.
-        </Typography>
+        <header className="login-heading">
+          <Typography component="h1" className="login-wordmark">CoreERP</Typography>
+          <Typography component="p" className="login-subtitle">구매부터 출고까지, 업무의 흐름을 잇습니다.</Typography>
+        </header>
         <Paper variant="outlined" sx={{ p: 3 }}>
           <Typography variant="h6">업무 계정 로그인</Typography>
           <Box
@@ -47,7 +39,7 @@ export default function Login({ done }: { done: (u: User) => void }) {
               autoComplete="username"
               slotProps={{ htmlInput: { maxLength: 40, autoCapitalize: "none", spellCheck: false } }}
               error={!!errors.username}
-              helperText={errors.username?.message || "영문·숫자·밑줄(_), 하이픈(-) · 최대 40자"}
+              helperText={errors.username?.message}
               {...register("username", {
                 required: "아이디를 입력해 주세요.",
                 maxLength: { value: 40, message: "아이디는 최대 40자입니다." },
@@ -66,16 +58,13 @@ export default function Login({ done }: { done: (u: User) => void }) {
               label="비밀번호"
               type="password"
               autoComplete="current-password"
-              slotProps={{ htmlInput: { maxLength: 72, autoCapitalize: "none", spellCheck: false } }}
+              slotProps={{ htmlInput: { maxLength: 40, autoCapitalize: "none", spellCheck: false } }}
               error={!!errors.password}
-              helperText={errors.password?.message || "영문 입력 상태를 확인하세요. 최대 72바이트 · 브라우저 자동 완성 지원"}
+              helperText={errors.password?.message || "영문·숫자·밑줄(_), 하이픈(-) · 최대 40자"}
               {...register("password", {
                 required: "비밀번호를 입력해 주세요.",
-                maxLength: { value: 72, message: "비밀번호는 최대 72자입니다." },
-                validate: {
-                  korean: (v) => !/[\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\uac00-\ud7af\ud7b0-\ud7ff]/u.test(v) || "비밀번호에 한글이 포함되어 있습니다. 영문 입력 상태를 확인해 주세요.",
-                  bytes: (v) => new TextEncoder().encode(v).length <= 72 || "비밀번호는 UTF-8 기준 최대 72바이트입니다.",
-                },
+                maxLength: { value: 40, message: "비밀번호는 최대 40자입니다." },
+                pattern: { value: /^[A-Za-z0-9_-]+$/, message: "비밀번호는 영문·숫자·밑줄·하이픈만 사용할 수 있습니다." },
               })}
               required
             />

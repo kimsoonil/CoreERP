@@ -332,3 +332,30 @@ a:focus-visible { outline: 3px solid #d59535; outline-offset: 3px; }
  .topbar { gap: 12px; line-height: 1.8; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+
+.login-heading { margin-bottom: 28px; }
+.login .login-wordmark { font-size: 40px; font-weight: 800; letter-spacing: -.055em; line-height: 1.15; color: #173e50; }
+.login .login-subtitle { margin-top: 14px; font-size: 16px; line-height: 1.7; color: #526976; word-break: keep-all; }
+.sidebar .menu-toggle { display: none; }
+@media (max-width: 800px) {
+ .sidebar { display: grid; grid-template-columns: minmax(0,1fr) auto; position: relative; gap: 0 12px; }
+ .sidebar .brand { grid-column: 1; grid-row: 1; align-self: center; }
+ .sidebar .account { grid-column: 2; grid-row: 1; position: static; max-width: 140px; padding: 0; gap: 4px; }
+ .sidebar .menu-toggle { display: flex; grid-column: 1 / -1; justify-content: flex-start; min-height: 44px; margin-top: 14px; border: 1px solid #526b7b; padding: 8px 12px; }
+ .sidebar nav { display: none; grid-column: 1 / -1; overflow: visible; margin-top: 8px; }
+ .sidebar nav.is-open { display: grid; }
+ .nav-group { display: grid; grid-template-columns: 1fr 1fr; border: 0; padding: 0; gap: 4px; }
+ .nav-group .menu-label { display: block; grid-column: 1 / -1; margin: 12px 10px 4px; }
+ .sidebar nav a { min-height: 44px; white-space: normal; }
+ .login > section { padding: 28px 20px; }
+ .login .MuiPaper-root { padding: 24px 20px; }
+ .login .login-wordmark { font-size: 36px; }
+ .login input { font-size: 16px; }
+ .login .MuiFormHelperText-root { margin-left: 0; margin-right: 0; line-height: 1.6; }
+ .content { min-width: 0; }
+}
+@media (max-width: 360px) {
+ .login > section { padding: 24px 16px; }
+ .login .MuiPaper-root { padding: 20px 16px; }
+ .topbar { flex-wrap: wrap; }
+}

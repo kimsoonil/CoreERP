@@ -11,6 +11,8 @@ import {
   GroupsOutlined,
   ReceiptLongOutlined,
   DashboardOutlined,
+  MenuOutlined,
+  CloseOutlined,
 } from "@mui/icons-material";
 import { api, can, type User, type Role, today } from "./api";
 import Login from "./features/Login";
@@ -98,6 +100,8 @@ const menuGroups = [
 ];
 export default function App() {
   const location = useLocation();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  useEffect(() => setMobileMenuOpen(false), [location.pathname]);
   const [user, setUser] = useState<User | null>(null),
     [ready, setReady] = useState(false),
     [logoutError, setLogoutError] = useState(""),
@@ -135,7 +139,8 @@ export default function App() {
         <NavLink to="/" className="brand">
           CoreERP<small>ERP · SCM 통합관리</small>
         </NavLink>
-        <nav aria-label="주 메뉴">
+        <Button className="menu-toggle" color="inherit" aria-expanded={mobileMenuOpen} aria-controls="workspace-navigation" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} startIcon={mobileMenuOpen ? <CloseOutlined /> : <MenuOutlined />}>{mobileMenuOpen ? "메뉴 닫기" : "업무 메뉴 열기"}</Button>
+        <nav id="workspace-navigation" className={mobileMenuOpen ? "is-open" : ""} aria-label="주 메뉴">
           {menuGroups.map((group) => {
             const items = group.paths.map((path) => menu.find((m) => m.path === path)!)
               .filter((m) => !m.roles.length || can(user, ...(m.roles as Role[])));

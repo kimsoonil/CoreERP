@@ -161,3 +161,17 @@ it("알 수 없는 경로는 업무 현황으로 이동하고 상품·재고·�
     );
   }
 });
+it("모바일 업무 메뉴는 열고 닫을 수 있으며 화면 이동 후 닫힌다", async () => {
+  mount();
+  const user = userEvent.setup();
+  const toggle = await screen.findByRole("button", { name: "업무 메뉴 열기" });
+  expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await user.click(toggle);
+  expect(screen.getByRole("button", { name: "메뉴 닫기" })).toHaveAttribute("aria-expanded", "true");
+  await user.click(screen.getByRole("link", { name: "상품 관리" }));
+  expect(await screen.findByRole("heading", { name: "상품 관리" })).toBeVisible();
+  expect(screen.getByRole("button", { name: "업무 메뉴 열기" })).toHaveAttribute("aria-expanded", "false");
+  await user.click(screen.getByRole("button", { name: "업무 메뉴 열기" }));
+  await user.click(screen.getByRole("button", { name: "메뉴 닫기" }));
+  expect(screen.getByRole("button", { name: "업무 메뉴 열기" })).toHaveAttribute("aria-expanded", "false");
+});
