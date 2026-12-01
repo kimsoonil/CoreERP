@@ -307,7 +307,8 @@ test("320·390px 거래처·창고 입력, 감사 상세와 집계 실행·중�
       await expect(dialog.getByText(/영문·숫자·밑줄/)).toBeVisible();
       await expect(dialog.getByText(/공백만 입력/)).toBeVisible();
       await expect.poll(() => dialog.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
-      await page.screenshot({path:`test-results/mobile-${menu === "창고 관리" ? "warehouse" : menu === "공급업체" ? "supplier" : "customer"}-${width}.png`, fullPage:false});
+      await expect.poll(() => dialog.evaluate(el => getComputedStyle(el.parentElement!).opacity)).toBe("1");
+      await page.screenshot({animations:"disabled",path:`test-results/mobile-${menu === "창고 관리" ? "warehouse" : menu === "공급업체" ? "supplier" : "customer"}-${width}.png`, fullPage:false});
       await dialog.getByRole("button", {name:"닫기",exact:true}).click();
       const search = page.getByRole("textbox", {name:"코드 또는 이름 검색",exact:true});
       await search.fill(code);
@@ -321,7 +322,8 @@ test("320·390px 거래처·창고 입력, 감사 상세와 집계 실행·중�
     const audit = page.getByRole("dialog");
     await expect(audit.getByText("감사 기록은 읽기 전용입니다.", {exact:true})).toBeVisible();
     await expect.poll(() => audit.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
-    await page.screenshot({path:`test-results/mobile-audit-${width}.png`,fullPage:false});
+    await expect.poll(() => audit.evaluate(el => getComputedStyle(el.parentElement!).opacity)).toBe("1");
+    await page.screenshot({animations:"disabled",path:`test-results/mobile-audit-${width}.png`,fullPage:false});
     await audit.getByRole("button",{name:"닫기",exact:true}).click();
     await navigate(page,"일별 집계 배치");
     const date=await page.getByLabel(/^집계 기준일/).inputValue();
@@ -333,13 +335,15 @@ test("320·390px 거래처·창고 입력, 감사 상세와 집계 실행·중�
     const detail=page.getByRole("dialog");
     await expect(detail.getByText(/출고 매출/)).toBeVisible();
     await expect.poll(() => detail.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
-    await page.screenshot({path:`test-results/mobile-batch-detail-${width}.png`,fullPage:false});
+    await expect.poll(() => detail.evaluate(el => getComputedStyle(el.parentElement!).opacity)).toBe("1");
+    await page.screenshot({animations:"disabled",path:`test-results/mobile-batch-detail-${width}.png`,fullPage:false});
     await detail.getByRole("button",{name:"닫기",exact:true}).click();
     await page.getByRole("button",{name:new RegExp(date+" 실행 .* 상세")}).first().click();
     const run=page.getByRole("dialog");
     await expect(run.getByText("집계 실행 이력 상세", {exact:true})).toBeVisible();
     await expect.poll(() => run.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
-    await page.screenshot({path:`test-results/mobile-batch-run-${width}.png`,fullPage:false});
+    await expect.poll(() => run.evaluate(el => getComputedStyle(el.parentElement!).opacity)).toBe("1");
+    await page.screenshot({animations:"disabled",path:`test-results/mobile-batch-run-${width}.png`,fullPage:false});
     await run.getByRole("button",{name:"닫기",exact:true}).click();
     await page.getByLabel("조회 시작일",{exact:true}).fill("2099-01-01");
     await expect(page.getByText("조회 시작일은 종료일보다 늦을 수 없습니다.",{exact:true})).toBeVisible();
