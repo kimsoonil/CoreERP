@@ -271,6 +271,7 @@ export default function Documents({
                 />
                 <Button
                   variant="outlined"
+                  sx={{ flexShrink: 0, minWidth: { xs: "100%", sm: 100 }, whiteSpace: "nowrap" }}
                   disabled={!product || items.fields.length >= 100}
                   onClick={() => {
                     if (product) {

@@ -24,10 +24,11 @@ export default function RemoteSelect({
   disabled?: boolean;
 }) {
   const [input, setInput] = useState("");
+  const [search, setSearch] = useState("");
   const q = useQuery({
-    queryKey: ["select", path, input],
+    queryKey: ["select", path, search],
     queryFn: () =>
-      api<Page<Option>>(path + "?size=50&q=" + encodeURIComponent(input)),
+      api<Page<Option>>(path + "?size=50&q=" + encodeURIComponent(search)),
   });
   return (
     <Autocomplete
@@ -37,8 +38,9 @@ export default function RemoteSelect({
       onChange={(_, v) => onChange(v)}
       inputValue={input}
       onInputChange={(_, v, reason) => {
-        if (reason === "input") setInput(v);
-        if (reason === "clear") setInput("");
+        setInput(v);
+        if (reason === "input") setSearch(v);
+        if (reason === "clear" || reason === "reset" || reason === "selectOption") setSearch("");
       }}
       options={q.data?.items.filter((x) => x.active) || []}
       loading={q.isFetching}
