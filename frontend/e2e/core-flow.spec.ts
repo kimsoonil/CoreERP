@@ -241,18 +241,18 @@ test("상품 1만 건을 서버 페이지로 탐색하고 검색한다", async (
   await login(page);
   await page.getByRole("link", { name: "상품 관리", exact: true }).click();
   await expect(
-    page.getByRole("gridcell", { name: "SKU-00001", exact: true }),
+    page.getByRole("button", { name: "상품 SKU-00001 수정 열기", exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Go to next page" }).click();
   await expect(
-    page.getByRole("gridcell", { name: "SKU-00026", exact: true }),
+    page.getByRole("button", { name: "상품 SKU-00026 수정 열기", exact: true }),
   ).toBeVisible();
   await page
     .getByLabel("코드 또는 이름 검색", { exact: true })
     .fill("SKU-09999");
   await page.getByRole("button", { name: "검색", exact: true }).click();
   await expect(
-    page.getByRole("gridcell", { name: "SKU-09999", exact: true }),
+    page.getByRole("button", { name: "상품 SKU-09999 수정 열기", exact: true }),
   ).toBeVisible();
 });
 
@@ -264,7 +264,7 @@ test("320·390px 상품·재고 폼과 매출 차트·기간 오류를 확인한
     await page.getByRole("button", { name: "상품 SKU-00001 수정 열기", exact: true }).click();
     const productDialog = page.getByRole("dialog");
     await expect.poll(() => productDialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
-    await page.getByLabel("판매가", { exact: true }).fill("1.5");
+    await page.getByRole("spinbutton", { name: /^판매가/ }).fill("1.5");
     await productDialog.getByRole("button", { name: "저장", exact: true }).click();
     await expect(productDialog.getByText("0~1,000,000,000 사이의 정수로 입력해 주세요.", { exact: true })).toBeVisible();
     await page.screenshot({ path: `test-results/mobile-product-${width}.png`, fullPage: false });
@@ -273,8 +273,8 @@ test("320·390px 상품·재고 폼과 매출 차트·기간 오류를 확인한
     await page.getByRole("button", { name: /재고 상세 열기/ }).first().click();
     const stockDialog = page.getByRole("dialog");
     await expect(stockDialog.getByRole("status")).toContainText("가용 재고");
-    await page.getByLabel("증감 수량", { exact: true }).fill("-1000001");
-    await page.getByLabel("조정 사유", { exact: true }).fill("모바일 검증 · 저장하지 않음");
+    await page.getByRole("spinbutton", { name: /^증감 수량/ }).fill("-1000001");
+    await page.getByRole("textbox", { name: /^조정 사유/ }).fill("모바일 검증 · 저장하지 않음");
     await stockDialog.getByRole("button", { name: "조정 확정", exact: true }).click();
     await expect(stockDialog.getByText("0이 아닌 정수로 입력하고 예약 재고보다 적게 차감하지 마세요.", { exact: true })).toBeVisible();
     await expect.poll(() => stockDialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
