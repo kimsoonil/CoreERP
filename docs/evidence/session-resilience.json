@@ -1,0 +1,230 @@
+{
+  "verifiedAt": "2026-12-01",
+  "ownerOnly": true,
+  "environment": "Existing Netlify Free + Render Free + dedicated Neon Free; synthetic data only",
+  "workflowSourceCommit": "28a879e9a4c11af0577332b547830a0e04908ddb",
+  "workflowNetlifyDeployId": "6b0ed85e9262c285a944c3c9",
+  "ownerRelogin": {
+    "result": "success",
+    "credentialSource": "Existing owner configuration; no credential saved in evidence",
+    "sessionMaintainedAfterFrontendReload": true
+  },
+  "coldStart": {
+    "observedStartupSeconds": 90.798,
+    "observedProcessSeconds": 99.99,
+    "initialProxyRequestTimeoutSeconds": 20,
+    "warmHealthStatus": 200,
+    "warmCsrfStatus": 200,
+    "warmCsrfDurationMs": 494,
+    "csrfCookieReturned": true,
+    "note": "Render service logs show cold startup; proxy requests recovered after readiness"
+  },
+  "workflow": {
+    "sku": "VERIFY-20261201-2325",
+    "productName": "운영 검증 전용 부품 2026-12-01",
+    "purchaseId": 122,
+    "saleId": 97,
+    "warehouse": "WH-1",
+    "supplier": "SUP-001",
+    "customer": "CUS-001",
+    "purchaseQuantity": 10,
+    "receipts": [
+      4,
+      6
+    ],
+    "afterReceipt": {
+      "onHand": 10,
+      "reserved": 0,
+      "available": 10
+    },
+    "afterReservation": {
+      "onHand": 10,
+      "reserved": 3,
+      "available": 7
+    },
+    "afterShipment": {
+      "onHand": 7,
+      "reserved": 0,
+      "available": 7
+    },
+    "salesBefore": {
+      "amount": 0,
+      "shipments": 0
+    },
+    "salesAfterShipment": {
+      "amount": 3000,
+      "shipments": 1
+    },
+    "afterShipmentCancel": {
+      "onHand": 10,
+      "reserved": 0,
+      "available": 10
+    },
+    "salesAfterCancel": {
+      "amount": 0,
+      "shipments": 0
+    },
+    "businessDate": "2026-12-01",
+    "auditActionsVerified": [
+      "PURCHASE_CREATE",
+      "PURCHASE_APPROVE",
+      "GOODS_RECEIPT (twice)",
+      "SALE_RESERVE",
+      "SHIP_CONFIRM",
+      "SHIP_CANCEL"
+    ]
+  },
+  "dailyBatch": {
+    "businessDate": "2026-11-30",
+    "firstRunId": "345b3e05-b524-4e07-bf9d-d7e748aa583a",
+    "secondRunId": "2d5476c5-a83d-4ba3-8c36-33ad8f655cd5",
+    "firstUiResult": "집계 완료",
+    "secondUiResult": "변경 없음 · 기존 집계를 유지했습니다.",
+    "salesAmount": 166000,
+    "shipments": 3,
+    "sourceVersion": 17,
+    "currentSourceVersion": 17,
+    "rawSalesTableAmount": 166000,
+    "rawSalesTableShipments": 3,
+    "detailProductAmounts": [
+      41000,
+      41000,
+      31000,
+      31000,
+      11000,
+      11000
+    ],
+    "auditAction": "DAILY_SUMMARY",
+    "note": "Current-day batch is intentionally prohibited; prior-day real raw sales and summary compared separately"
+  },
+  "dataPreservation": {
+    "existingBusinessDocumentsModified": false,
+    "dedicatedSyntheticVerificationDocumentsCreated": true,
+    "newProductStockAfterVerification": 10,
+    "verificationDocumentsAndAuditHistoryRetained": true,
+    "existingGameDataTouched": false,
+    "schemaMigrationApplied": false
+  },
+  "limitations": [
+    "No physical mobile-device testing",
+    "Controlled 300ms/1200ms CI delays and injected CSRF 503; not a general mobile network certification",
+    "Free service cold sleep remains; no business availability SLA",
+    "No actual customer or company data used"
+  ],
+  "sourceCommit": "0109e5f0bed4abff33e558b85908cfbb58186a74",
+  "ciRun": "https://github.com/kimsoonil/CoreERP/actions/runs/46668137627",
+  "ciConclusion": "success",
+  "jobs": {
+    "browser": "success",
+    "backend": "success",
+    "docker": "success",
+    "frontend": "success",
+    "sql-performance": "success"
+  },
+  "tests": {
+    "java": 62,
+    "react": 101,
+    "playwright": 10,
+    "total": 173,
+    "netlifyConfigurationSeparate": 3
+  },
+  "reactCoverage": {
+    "lines": {
+      "total": 527,
+      "covered": 514,
+      "skipped": 0,
+      "pct": 97.53
+    },
+    "statements": {
+      "total": 603,
+      "covered": 586,
+      "skipped": 0,
+      "pct": 97.18
+    },
+    "functions": {
+      "total": 254,
+      "covered": 243,
+      "skipped": 0,
+      "pct": 95.66
+    },
+    "branches": {
+      "total": 567,
+      "covered": 528,
+      "skipped": 0,
+      "pct": 93.12
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "deployment": {
+    "frontend": "https://coreerp-soonil.netlify.app/",
+    "netlifyDeployId": "6b0edaf0aec8f8869b44c6c7",
+    "sourceCommit": "0109e5f0bed4abff33e558b85908cfbb58186a74",
+    "ownerOnly": true,
+    "syntheticData": true,
+    "businessAvailabilityCertified": false,
+    "backendChanged": false,
+    "databaseChanged": false,
+    "postDeploymentLogoutRelogin": "success",
+    "postReloginInventory": {
+      "onHand": 10,
+      "reserved": 0,
+      "available": 10
+    },
+    "httpAndAssets": [
+      {
+        "file": "DailyBatch-CDBEMwDe.js",
+        "status": 200,
+        "exactMatch": true,
+        "sha256": "09a9c942277580bf0cae0a3f5df0c5f85cfab0e55569ff946b1ee562605035dd"
+      },
+      {
+        "file": "Masters-CKVutN3b.js",
+        "status": 200,
+        "exactMatch": true,
+        "sha256": "521f4f4c11d525f225b0e9c6d1472c687d6a5593f84e76c1c5a2d0bb1addbcec"
+      },
+      {
+        "file": "Operations-CuOskS6q.js",
+        "status": 200,
+        "exactMatch": true,
+        "sha256": "269f43a9d1976f66f78fb8ba6ec73eecfd473161d9b4875f521d85fe65577d92"
+      },
+      {
+        "file": "index-DAYwJnHM.js",
+        "status": 200,
+        "exactMatch": true,
+        "sha256": "ccfaf314636feb4a00e90ab0c75de1eb6b7a756a010cf4b11aed91bfc222a272"
+      },
+      {
+        "path": "/api/health",
+        "status": 200
+      },
+      {
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "path": "/api/products",
+        "status": 401
+      },
+      {
+        "path": "/api/audits",
+        "status": 401
+      },
+      {
+        "path": "/api/batches/daily/runs",
+        "status": 401
+      }
+    ]
+  },
+  "priorCiInfrastructureFailure": {
+    "run": "https://github.com/kimsoonil/CoreERP/actions/runs/46660904854",
+    "cause": "Maven Central returned 429 during Docker build; failed job rerun passed",
+    "finalRunAllJobs": "success"
+  }
+}
