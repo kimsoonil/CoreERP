@@ -106,7 +106,7 @@ describe("HTTP 세션·CSRF 계약", () => {
     });
   });
   it("CSRF 발급 실패 시 변경 API를 호출하지 않는다", async () => {
-    fetchMock.mockResolvedValueOnce(json({}, 503));
+    fetchMock.mockResolvedValueOnce(json({}, 400));
     const { api } = await import("./api");
     await expect(api("/orders", {})).rejects.toThrow("보안 토큰");
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -176,4 +176,25 @@ it("변경 응답 유실은 실패 확정 대신 결과 확인을 안내하고 �
 });
 it("조회 연결 실패는 재조회 안내를 표시한다", async()=>{
  fetchMock.mockRejectedValueOnce(new TypeError("offline")); const {api}=await import("./api");await expect(api("/products")).rejects.toMatchObject({status:0,code:"NETWORK_ERROR"});
+});
+it("휴면 서버의 502·503은 CSRF GET만 재시도하고 로그인 POST는 한 번 보낸다",async()=>{
+ vi.useFakeTimers();
+ fetchMock.mockResolvedValueOnce(json({},502)).mockResolvedValueOnce(json({},503)).mockResolvedValueOnce(json({token:"ready",header:"X-CSRF-TOKEN"})).mockResolvedValueOnce(new Response(null,{status:204})).mockResolvedValueOnce(json({token:"after",header:"X-CSRF-TOKEN"})).mockResolvedValueOnce(json({username:"admin",roles:["ADMIN"]}));
+ try {
+  const {login}=await import("./api");const pending=login("admin","test-only");
+  await vi.advanceTimersByTimeAsync(4000);await expect(pending).resolves.toMatchObject({username:"admin"});
+  expect(fetchMock.mock.calls.filter(([p])=>p==="/api/auth/login")).toHaveLength(1);
+  expect(fetchMock.mock.calls.filter(([p])=>p==="/api/auth/csrf")).toHaveLength(4);
+ }finally{vi.useRealTimers();}
+});
+it("서버가 2분 동안 준비되지 않으면 종료하고 비밀번호 요청을 보내지 않는다",async()=>{
+ vi.useFakeTimers();fetchMock.mockResolvedValue(json({},503));
+ try {const {login}=await import("./api");const pending=expect(login("admin","test-only")).rejects.toThrow("서버 연결을 기다렸지만");await vi.advanceTimersByTimeAsync(120000);await pending;expect(fetchMock.mock.calls.some(([p])=>p==="/api/auth/login")).toBe(false);}
+ finally{vi.useRealTimers();}
+});
+it("응답 없는 토큰 요청을 12초에 중단하고 안전한 GET만 재시도한다",async()=>{
+ vi.useFakeTimers();let tries=0;
+ fetchMock.mockImplementation((_path,options)=>{tries++;if(tries<3)return new Promise((_r,reject)=>options.signal.addEventListener('abort',()=>reject(new DOMException('timeout','AbortError'))));return Promise.resolve(json({token:'ready',header:'X-CSRF-TOKEN'}));});
+ try {const {token}=await import('./api');const pending=token();await vi.advanceTimersByTimeAsync(28000);await pending;expect(tries).toBe(3);expect(fetchMock.mock.calls.every(([p])=>p==='/api/auth/csrf')).toBe(true);}
+ finally{vi.useRealTimers();}
 });

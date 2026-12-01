@@ -29,3 +29,13 @@ test('느린 변경·연속 클릭·실제 세션 만료 후 재로그인·이�
  await expect(page.getByRole('button',{name:'로그인',exact:true})).toHaveCount(0);
  await page.screenshot({path:'test-results/resilience-relogin.png',animations:'disabled',fullPage:false});
 });
+
+test('휴면 중 토큰 503 대기 후 로그인 요청을 한 번만 전송한다',async({page})=>{
+ let tokens=0,logins=0;
+ await page.route('**/api/auth/csrf',async route=>{tokens++;if(tokens<=2)await route.fulfill({status:503,contentType:'application/json',body:'{}'});else await route.continue();});
+ page.on('request',r=>{if(r.url().endsWith('/api/auth/login')&&r.method()==='POST')logins++;});
+ await page.goto('/');await page.getByRole('textbox',{name:'아이디',exact:true}).fill('admin');await page.getByLabel(/^비밀번호/).fill(process.env.APP_ADMIN_PASSWORD!);
+ await page.getByRole('button',{name:'로그인',exact:true}).click();
+ await expect(page.getByRole('status')).toContainText('휴면 해제');await expect(page.getByRole('button',{name:'로그인 중…',exact:true})).toBeDisabled();
+ await expect(page.getByRole('heading',{name:'업무 현황',exact:true})).toBeVisible({timeout:15000});expect(logins).toBe(1);expect(tokens).toBe(4);
+});

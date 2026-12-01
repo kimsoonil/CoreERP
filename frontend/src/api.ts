@@ -87,11 +87,30 @@ export class ApiError extends Error {
     super(message);
   }
 }
+// Only this safe GET is retried while a free server wakes. Login and writes are never replayed.
+async function csrfResponse(expected: number) {
+  const deadline = Date.now() + 120000;
+  for (;;) {
+    checkSession(expected);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), Math.min(12000, deadline - Date.now()));
+    try {
+      const response = await fetch("/api/auth/csrf", { credentials: "same-origin", cache: "no-store", signal: controller.signal });
+      checkSession(expected);
+      if (![502, 503, 504, 429].includes(response.status)) return response;
+    } catch (error) {
+      checkSession(expected);
+      if (error instanceof ApiError) throw error;
+    } finally { clearTimeout(timer); }
+    if (Date.now() + 2000 >= deadline) throw new Error("서버 연결을 기다렸지만 로그인 준비를 완료하지 못했습니다. 잠시 후 다시 로그인해 주세요.");
+    await new Promise(resolve => setTimeout(resolve, 2000));
+  }
+}
 export async function token() {
   if (tokenFlight) return tokenFlight;
   const expected = revision;
   const pending = (async () => {
-    const r = await fetch("/api/auth/csrf", { credentials: "same-origin" });
+    const r = await csrfResponse(expected);
     checkSession(expected);
     if (!r.ok) throw new Error("보안 토큰을 가져오지 못했습니다.");
     const value = await r.json();

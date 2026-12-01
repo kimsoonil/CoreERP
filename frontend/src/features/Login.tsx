@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-import { Box, Button, Paper, TextField, Typography } from "@mui/material";
+import { Alert, Box, Button, Paper, TextField, Typography } from "@mui/material";
 import { login, type User } from "../api";
 import { ErrorNotice } from "../components/Common";
 export default function Login({ done }: { done: (u: User) => void }) {
@@ -72,6 +72,7 @@ export default function Login({ done }: { done: (u: User) => void }) {
               })}
               required
             />
+            {isSubmitting && <Alert severity="info" role="status">서버 응답을 기다리고 있습니다. 무료 서버의 휴면 해제에는 최대 2분이 걸릴 수 있습니다. 로그인 버튼을 다시 누르지 않아도 됩니다.</Alert>}
             <ErrorNotice error={error} />
             <Button
               type="submit"
