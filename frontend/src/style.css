@@ -359,3 +359,24 @@ a:focus-visible { outline: 3px solid #d59535; outline-offset: 3px; }
  .login .MuiPaper-root { padding: 20px 16px; }
  .topbar { flex-wrap: wrap; }
 }
+
+.document-number { min-height: 36px; font-variant-numeric: tabular-nums; font-weight: 700 !important; }
+.document-dialog .MuiDialog-paper { overflow: hidden; }
+.document-dialog form { display: flex; flex-direction: column; min-height: 0; max-height: inherit; }
+.document-dialog .MuiDialogContent-root { min-height: 0; overflow-y: auto; }
+.document-dialog .MuiDialogActions-root { flex-shrink: 0; border-top: 1px solid #e0e6ec; background: #fff; padding: 12px 24px; }
+@media (max-width: 600px) {
+ .document-dialog .MuiDialog-paper { margin: 12px; width: calc(100% - 24px); max-height: calc(100% - 24px); }
+ .document-dialog .MuiDialogTitle-root { padding: 18px 16px 12px; font-size: 20px; }
+ .document-dialog .MuiDialogContent-root { padding: 12px 16px 20px; }
+ .document-dialog .MuiDialogActions-root { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+ .document-dialog .MuiDialogActions-root .MuiButton-root { min-height: 44px; flex: 1; }
+ .document-dialog input { font-size: 16px; }
+ .document-dialog .MuiPaper-outlined { padding: 12px; }
+ .document-dialog .MuiTypography-root { overflow-wrap: anywhere; }
+ .document-dialog .MuiFormHelperText-root { margin-left: 0; margin-right: 0; }
+ .document-detail-actions { flex-direction: column !important; align-items: stretch; }
+ .document-detail-actions .MuiButton-root { min-height: 44px; margin-left: 0 !important; }
+ .document-confirm .MuiDialog-paper { margin: 12px; width: calc(100% - 24px); }
+ .document-confirm .MuiDialogActions-root .MuiButton-root { min-height: 44px; }
+}

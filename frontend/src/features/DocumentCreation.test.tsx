@@ -212,3 +212,16 @@ it("실패 재시도는 같은 요청 키를 쓰고 품목 수량 변경 후에�
     (first[1] as { requestKey: string }).requestKey,
   );
 });
+
+it("다품목 입력의 소수 수량·단가는 필드 오류로 안내하고 전송하지 않는다", async () => {
+  const user = await mount();
+  await partners(user);
+  await add(user);
+  expect(screen.getByText("선택한 품목 1개 · 최대 100개")).toBeVisible();
+  fireEvent.change(screen.getByRole("spinbutton", { name: "상품 A 수량" }), { target: { value: "1.5" } });
+  fireEvent.change(screen.getByLabelText(/^매입 단가/), { target: { value: "0.5" } });
+  fireEvent.submit(screen.getByRole("button", { name: "발주 저장" }).closest("form")!);
+  expect(await screen.findByText("수량은 1~1,000,000 사이의 정수로 입력해 주세요.")).toBeVisible();
+  expect(await screen.findByText("단가는 0~1,000,000,000 사이의 정수로 입력해 주세요.")).toBeVisible();
+  expect(request.mock.calls.filter(([, b]) => b !== undefined)).toHaveLength(0);
+});

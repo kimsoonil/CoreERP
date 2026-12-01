@@ -126,7 +126,7 @@ it("부분 입고에서 0·음수·소수는 확정하지 않고 양수 품목�
   const input = screen.getByRole("spinbutton", { name: "검증 상품 입고 수량" });
   const button = screen.getByRole("button", { name: "입고 확정" });
   expect(button).toBeDisabled();
-  for (const value of ["-1", "1.5"]) {
+  for (const value of ["-1", "1.5", "7"]) {
     fireEvent.change(input, { target: { value } });
     expect(button).toBeDisabled();
   }
@@ -138,7 +138,7 @@ it("부분 입고에서 0·음수·소수는 확정하지 않고 양수 품목�
       requestKey: expect.any(String),
     }),
   );
-  await waitFor(() => expect(input).toHaveValue(0));
+  await waitFor(() => expect(input).toHaveValue(null));
   expect(
     screen.queryByRole("button", { name: "발주 취소" }),
   ).not.toBeInTheDocument();
@@ -212,3 +212,11 @@ it.each(["sales", "purchases"] as const)(
     );
   },
 );
+
+it.each(["sales", "purchases"] as const)("%s는 가로 스크롤 없이 문서 번호로 상세를 연다", async (type) => {
+  status = type === "purchases" ? "PARTIAL" : "RESERVED";
+  render(<QueryClientProvider client={client}><Documents type={type} user={{ username: "test", roles: ["ADMIN"] }}/></QueryClientProvider>);
+  const user = userEvent.setup();
+  await user.click(await screen.findByRole("button", { name: (type === "purchases" ? "발주" : "주문") + " 번호 1 상세 열기" }));
+  expect(await screen.findByText("검증 상품")).toBeVisible();
+});

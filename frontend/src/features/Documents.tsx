@@ -62,7 +62,7 @@ export default function Documents({
     [warehouse, setWarehouse] = useState<Option | null>(null),
     [product, setProduct] = useState<Option | null>(null),
     [status, setStatus] = useState(""),
-    [receiveQty, setReceiveQty] = useState<Record<number, number>>({}),
+    [receiveQty, setReceiveQty] = useState<Record<number, string>>({}),
     [confirm, setConfirm] = useState<{
       path: string;
       name: string;
@@ -79,12 +79,22 @@ export default function Documents({
     queryFn: () => api<Detail>("/" + type + "/" + selected),
     enabled: selected !== null,
   });
+  function openDetail(id: number) {
+    setSelected(id);
+    setReceiveQty({});
+    receiptKey.reset();
+    task.setError(null);
+  }
+  const receiptInvalid = detail.data?.items.some((i) => {
+    const qty = Number(receiveQty[i.productId] ?? "");
+    return !Number.isInteger(qty) || qty < 0 || qty > i.quantity - i.processed;
+  });
   const columns: GridColDef<Document>[] = [
     {
       field: "id",
       headerName: purchase ? "발주 번호" : "주문 번호",
       width: 115,
-      renderCell: (p) => <strong>#{p.value}</strong>,
+      renderCell: (p) => <Button className="document-number" aria-label={(purchase ? "발주" : "주문") + " 번호 " + p.row.id + " 상세 열기"} onClick={() => openDetail(p.row.id)}>#{p.value}</Button>,
     },
     {
       field: "partnerName",
@@ -113,12 +123,7 @@ export default function Documents({
         <Button
           size="small"
           aria-label={(purchase ? "발주 " : "주문 ") + p.row.id + " 상세"}
-          onClick={() => {
-            setSelected(p.row.id);
-            setReceiveQty({});
-            receiptKey.reset();
-            task.setError(null);
-          }}
+          onClick={() => openDetail(p.row.id)}
         >
           보기
         </Button>
@@ -151,7 +156,7 @@ export default function Documents({
         }
       />
       <Stack
-        direction="row"
+        direction={{ xs: "column", sm: "row" }}
         spacing={2}
         sx={{ mb: 2, justifyContent: "space-between" }}
       >
@@ -161,7 +166,7 @@ export default function Documents({
           value={status}
           onChange={(e) => setStatus(e.target.value)}
           size="small"
-          sx={{ minWidth: 180 }}
+          sx={{ minWidth: { xs: 0, sm: 180 } }}
         >
           <MenuItem value="">전체</MenuItem>
           {states.map((s) => (
@@ -199,6 +204,7 @@ export default function Documents({
         columns={columns}
       />
       <Dialog
+        className="document-dialog"
         open={creating}
         onClose={() => !task.busy && setCreating(false)}
         fullWidth
@@ -256,7 +262,7 @@ export default function Documents({
                 />
               </Stack>
               <Divider />
-              <Stack direction="row" spacing={1}>
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
                 <RemoteSelect
                   path="/products"
                   label="추가할 상품 검색"
@@ -264,6 +270,7 @@ export default function Documents({
                   onChange={setProduct}
                 />
                 <Button
+                  variant="outlined"
                   disabled={!product || items.fields.length >= 100}
                   onClick={() => {
                     if (product) {
@@ -285,14 +292,15 @@ export default function Documents({
                   품목 추가
                 </Button>
               </Stack>
+              <Typography variant="body2" color="text.secondary">선택한 품목 {items.fields.length}개 · 최대 100개</Typography>
               {items.fields.map((row, index) => (
                 <Paper key={row.id} variant="outlined" sx={{ p: 2 }}>
                   <Stack
                     direction={{ xs: "column", sm: "row" }}
                     spacing={2}
-                    alignItems="center"
+                    alignItems={{ xs: "stretch", sm: "center" }}
                   >
-                    <Typography sx={{ flex: 1 }}>{row.name}</Typography>
+                    <Typography sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere", fontWeight: 600 }}>{row.name}</Typography>
                     <TextField
                       label="수량"
                       type="number"
@@ -302,17 +310,21 @@ export default function Documents({
                         valueAsNumber: true,
                         min: 1,
                         max: 1000000,
+                        validate: (v) => Number.isInteger(v) || "수량은 정수로 입력해 주세요.",
                       })}
+                      error={!!form.formState.errors.items?.[index]?.quantity}
+                      helperText={form.formState.errors.items?.[index]?.quantity ? "수량은 1~1,000,000 사이의 정수로 입력해 주세요." : undefined}
                       slotProps={{
                         htmlInput: {
                           min: 1,
                           max: 1000000,
                           step: 1,
+                          inputMode: "numeric",
                           "aria-label": row.name + " 수량",
                         },
                       }}
                       required
-                      sx={{ width: 130 }}
+                      sx={{ width: { xs: "100%", sm: 130 } }}
                     />
                     {purchase && (
                       <TextField
@@ -324,10 +336,13 @@ export default function Documents({
                           valueAsNumber: true,
                           min: 0,
                           max: 1000000000,
+                          validate: (v) => Number.isInteger(v) || "단가는 정수로 입력해 주세요.",
                         })}
-                        slotProps={{ htmlInput: { min: 0, max: 1000000000 } }}
+                        error={!!form.formState.errors.items?.[index]?.unitPrice}
+                        helperText={form.formState.errors.items?.[index]?.unitPrice ? "단가는 0~1,000,000,000 사이의 정수로 입력해 주세요." : undefined}
+                        slotProps={{ htmlInput: { min: 0, max: 1000000000, step: 1, inputMode: "numeric" } }}
                         required
-                        sx={{ width: 150 }}
+                        sx={{ width: { xs: "100%", sm: 150 } }}
                       />
                     )}
                     <Button color="warning" onClick={() => items.remove(index)}>
@@ -359,6 +374,7 @@ export default function Documents({
         </form>
       </Dialog>
       <Dialog
+        className="document-dialog"
         open={selected !== null && !creating}
         onClose={() => !task.busy && setSelected(null)}
         fullWidth
@@ -375,7 +391,7 @@ export default function Documents({
           ) : (
             detail.data && (
               <>
-                <Stack direction="row" spacing={2} sx={{ mb: 2 }}>
+                <Stack direction={{ xs: "column", sm: "row" }} spacing={1} sx={{ mb: 2, overflowWrap: "anywhere" }}>
                   <Status value={detail.data.order.status} />
                   <Typography>
                     {detail.data.order.partnerName} ·{" "}
@@ -388,7 +404,7 @@ export default function Documents({
                     key={i.productId}
                     sx={{ p: 2, mb: 1.5 }}
                   >
-                    <Typography fontWeight={600}>{i.name}</Typography>
+                    <Typography fontWeight={600} sx={{ overflowWrap: "anywhere" }}>{i.name}</Typography>
                     <Typography variant="body2" color="text.secondary">
                       {i.sku} · {money(i.unitPrice)} × {i.quantity}개
                       {purchase ? " · 입고 " + i.processed + "개" : ""}
@@ -399,15 +415,16 @@ export default function Documents({
                         detail.data.order.status,
                       ) && (
                         <TextField
-                          sx={{ mt: 2, width: 190 }}
+                          sx={{ mt: 2, width: { xs: "100%", sm: 190 } }}
                           size="small"
                           label="이번 입고 수량"
                           type="number"
-                          value={receiveQty[i.productId] ?? 0}
+                          value={receiveQty[i.productId] ?? ""}
+                          error={receiveQty[i.productId] !== undefined && (!Number.isInteger(Number(receiveQty[i.productId])) || Number(receiveQty[i.productId]) < 0 || Number(receiveQty[i.productId]) > i.quantity - i.processed)}
                           onChange={(e) =>
                             setReceiveQty((v) => ({
                               ...v,
-                              [i.productId]: Number(e.target.value),
+                              [i.productId]: e.target.value,
                             }))
                           }
                           slotProps={{
@@ -415,11 +432,12 @@ export default function Documents({
                               min: 0,
                               max: i.quantity - i.processed,
                               step: 1,
+                              inputMode: "numeric",
                               "aria-label": i.name + " 입고 수량",
                             },
                           }}
                           helperText={
-                            "미입고 " + (i.quantity - i.processed) + "개"
+                            "미입고 " + (i.quantity - i.processed) + "개 · 0~" + (i.quantity - i.processed) + " 사이의 정수 입력"
                           }
                         />
                       )}
@@ -438,6 +456,7 @@ export default function Documents({
                 <Stack
                   direction="row"
                   spacing={1}
+                  className="document-detail-actions"
                   sx={{ mt: 3, flexWrap: "wrap", gap: 1 }}
                 >
                   {purchase ? (
@@ -480,20 +499,17 @@ export default function Documents({
                           <Button
                             disabled={
                               task.busy ||
-                              !Object.values(receiveQty).some((n) => n > 0) ||
-                              Object.values(receiveQty).some(
-                                (n) => !Number.isInteger(n) || n < 0,
-                              )
+                              !Object.values(receiveQty).some((n) => Number(n) > 0) || receiptInvalid
                             }
                             variant="contained"
                             onClick={() =>
                               void task.run(async () => {
                                 const payload = {
                                   items: Object.entries(receiveQty)
-                                    .filter(([, qty]) => qty > 0)
+                                    .filter(([, qty]) => Number(qty) > 0)
                                     .map(([id, quantity]) => ({
                                       productId: Number(id),
-                                      quantity,
+                                      quantity: Number(quantity),
                                     })),
                                 };
                                 await api(
@@ -572,7 +588,7 @@ export default function Documents({
           </Button>
         </DialogActions>
       </Dialog>
-      <Dialog open={!!confirm} onClose={() => !task.busy && setConfirm(null)}>
+      <Dialog className="document-confirm" open={!!confirm} onClose={() => !task.busy && setConfirm(null)}>
         <DialogTitle>{confirm?.name} 확인</DialogTitle>
         <DialogContent>
           이 작업은 상태와 재고에 반영되고 이력이 기록됩니다. 계속하시겠습니까?

@@ -25,9 +25,16 @@ async function choose(
   if (search) await field.fill(search);
   await page.getByRole("option", { name: text, exact: true }).click();
 }
-test("상품 등록 → 발주 승인 → 두 차례 부분 입고 → 판매 예약 → 출고 → 출고 취소", async ({
+async function navigate(page: Page, name: string) {
+  const toggle = page.getByRole("button", { name: "업무 메뉴 열기", exact: true });
+  if (await toggle.isVisible()) await toggle.click();
+  await page.getByRole("link", { name, exact: true }).click();
+}
+for (const width of [1280, 390]) {
+test(`${width}px 상품 등록 → 발주 승인 → 두 차례 부분 입고 → 판매 예약 → 출고 → 출고 취소`, async ({
   page,
 }) => {
+  await page.setViewportSize({ width, height: 844 });
   const sku = "E2E-" + Date.now(),
     name = "브라우저 검증 부품";
   await login(page);
@@ -44,13 +51,13 @@ test("상품 등록 → 발주 승인 → 두 차례 부분 입고 → 판매 �
   const baseline = await salesToday();
   const baselineAmount = BigInt(baseline.periods[0]?.amount || "0");
   const baselineShipments = baseline.periods[0]?.shipments || 0;
-  await page.getByRole("link", { name: "상품 관리", exact: true }).click();
+  await navigate(page, "상품 관리");
   await page.getByRole("button", { name: "등록", exact: true }).click();
   await page.getByRole("textbox", { name: "SKU", exact: true }).fill(sku);
   await page.getByRole("textbox", { name: "이름", exact: true }).fill(name);
   await page.getByRole("button", { name: "저장", exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await page.getByRole("link", { name: "발주·입고", exact: true }).click();
+  await navigate(page, "발주·입고");
   await page.getByRole("button", { name: "발주서 생성", exact: true }).click();
   await choose(page, "대상 창고", "WH-1 · 합성 창고 1");
   await choose(page, "공급업체 선택", "SUP-001 · 합성 공급사 1");
@@ -63,6 +70,8 @@ test("상품 등록 → 발주 승인 → 두 차례 부분 입고 → 판매 �
     path: "test-results/coreerp-purchase-form.png",
     fullPage: true,
   });
+  const createDialog = page.getByRole("dialog");
+  await expect.poll(() => createDialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   await page.getByRole("button", { name: "발주 저장", exact: true }).click();
   await expect(
     page.getByRole("dialog").getByText("작성 중", { exact: true }),
@@ -71,7 +80,9 @@ test("상품 등록 → 발주 승인 → 두 차례 부분 입고 → 판매 �
   await page.getByRole("button", { name: "확정", exact: true }).click();
   await page
     .getByRole("spinbutton", { name: name + " 입고 수량", exact: true })
-    .fill("4");
+    .fill("11");
+  await expect(page.getByRole("button", { name: "입고 확정", exact: true })).toBeDisabled();
+  await page.getByRole("spinbutton", { name: name + " 입고 수량", exact: true }).fill("4");
   await page.getByRole("button", { name: "입고 확정", exact: true }).click();
   await expect(
     page.getByRole("dialog").getByText("부분 입고", { exact: true }),
@@ -88,7 +99,7 @@ test("상품 등록 → 발주 승인 → 두 차례 부분 입고 → 판매 �
     page.getByRole("dialog").getByText("입고 완료", { exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "닫기", exact: true }).click();
-  await page.getByRole("link", { name: "판매·출고", exact: true }).click();
+  await navigate(page, "판매·출고");
   await page
     .getByRole("button", { name: "판매 주문 등록", exact: true })
     .click();
@@ -124,7 +135,7 @@ test("상품 등록 → 발주 승인 → 두 차례 부분 입고 → 판매 �
   ).toMatchObject({ quantity: 3, amount: "3000" });
   // Visit the real report before cancellation, so the evidence contains this sale.
   await page.getByRole("button", { name: "닫기", exact: true }).click();
-  await page.getByRole("link", { name: "매출 분석", exact: true }).click();
+  await navigate(page, "매출 분석");
   await page.getByLabel("시작일", { exact: true }).fill(period);
   await page.getByLabel("종료일", { exact: true }).fill(period);
   await expect(page.getByRole("row").filter({ hasText: name })).toContainText(
@@ -136,7 +147,7 @@ test("상품 등록 → 발주 승인 → 두 차례 부분 입고 → 판매 �
   });
   await page.goBack();
   await page
-    .getByRole("button", { name: "주문 " + saleId + " 상세", exact: true })
+    .getByRole("button", { name: "주문 번호 " + saleId + " 상세 열기", exact: true })
     .click();
   await page.getByRole("button", { name: "출고 취소", exact: true }).click();
   await page.getByRole("button", { name: "확정", exact: true }).click();
@@ -144,16 +155,25 @@ test("상품 등록 → 발주 승인 → 두 차례 부분 입고 → 판매 �
     page.getByRole("dialog").getByText("취소", { exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "닫기", exact: true }).click();
-  await page.getByRole("link", { name: "창고 재고", exact: true }).click();
+  await navigate(page, "창고 재고");
   await page.getByLabel("SKU·상품명 검색", { exact: true }).fill(sku);
   await page.getByRole("button", { name: "검색", exact: true }).click();
+  if (width >= 800) {
   await expect(
     page
       .getByRole("row")
       .filter({ hasText: sku })
       .getByRole("gridcell", { name: "10", exact: true }),
   ).toHaveCount(2);
-  await page.getByRole("link", { name: "매출 분석", exact: true }).click();
+  } else {
+    await expect(page.getByRole("row").filter({ hasText: sku })).toBeVisible();
+    const stockResponse = await page.request.get("/api/inventory?q=" + encodeURIComponent(sku));
+    expect(stockResponse.ok()).toBeTruthy();
+    const stock = (await stockResponse.json()).items;
+    expect(stock).toHaveLength(1);
+    expect(stock[0]).toMatchObject({ onHand: 10, reserved: 0 });
+  }
+  await navigate(page, "매출 분석");
   await expect(
     page.getByRole("heading", { name: "기간별 매출", exact: true }),
   ).toBeVisible();
@@ -161,9 +181,7 @@ test("상품 등록 → 발주 승인 → 두 차례 부분 입고 → 판매 �
     path: "test-results/coreerp-sales.png",
     fullPage: true,
   });
-  await page
-    .getByRole("link", { name: "발주·입출고 통계", exact: true })
-    .click();
+  await navigate(page, "발주·입출고 통계");
   await expect(
     page.getByRole("columnheader", { name: "발주 건수", exact: true }),
   ).toBeVisible();
@@ -183,6 +201,7 @@ test("상품 등록 → 발주 승인 → 두 차례 부분 입고 → 판매 �
     ).status(),
   ).toBe(200);
 });
+}
 test("창고 담당자의 메뉴와 API 권한·모바일 레이아웃", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await login(page, "warehouse");
