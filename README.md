@@ -6,7 +6,7 @@
 
 ## 소유자 전용 무료 데모
 
-[CoreERP 접속](https://coreerp-soonil.netlify.app/) · [실제 배포·업무 검증 기록](docs/deployment-free.md). Netlify + Render Free + 새 Neon Free DB를 사용합니다. 로그인 화면은 공개되며 ERP API는 소유자만 접근합니다. Java 62·React 65·Playwright 4개 통과, CI 5개 작업 성공. 무료 휴면·사용량 제한이 있으며 **업무용 운영 배포 전**입니다.
+[CoreERP 접속](https://coreerp-soonil.netlify.app/) · [실제 배포·업무 검증 기록](docs/deployment-free.md). Netlify + Render Free + 새 Neon Free DB를 사용합니다. 로그인 화면은 공개되며 ERP API는 소유자만 접근합니다. Java 62·React 80·Playwright 6개 통과, CI 5개 작업 성공. 무료 휴면·사용량 제한이 있으며 **업무용 운영 배포 전**입니다.
 
 ## 모바일 로그인·메뉴 후속 개선
 
@@ -15,6 +15,10 @@
 ## 발주·입고·판매·출고 모바일 폼
 
 [2026-12-01 개선과 실행 화면](docs/mobile-documents.md): 번호로 상세 열기, 모바일 수량·단가 입력과 생성 모달 하단 버튼, 초과 입고 차단, 창고·거래처 선택값 표시를 보완했습니다. [CI 5개 작업 통과](https://github.com/kimsoonil/CoreERP/actions/runs/46577184886), Java 62·React 74·브라우저 5개(총 141개), React 라인 96.91%. 390px·1280px에서 전체 업무 흐름을 검증했습니다. 소유자 전용 무료 데모·업무용 운영 배포 전입니다.
+
+## 상품·재고·매출 모바일 후속 개선
+
+[2026-12-01 실제 화면·검증](docs/mobile-stock-reports.md): SKU로 상품/재고 폼 열기, 예약 수량을 보호하는 조정 검증, 빠른 매출 기간·터치 차트·오류 표시를 보완했습니다. [CI 5개 작업 성공](https://github.com/kimsoonil/CoreERP/actions/runs/46579645323), Java 62·React 80·브라우저 6개(총 148개), React 라인 97.30%. 320px·390px 검사와 기존 전체 거래 흐름을 통과했습니다. 소유자 전용 무료 데모·업무용 운영 배포 전 상태를 유지합니다.
 
 ## 빠르게 살펴보기
 

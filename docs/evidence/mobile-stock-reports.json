@@ -1,0 +1,107 @@
+{
+  "verifiedAt": "2026-12-01",
+  "sourceCommit": "3ba360da38be7b28eb07bf0f411ffe1e7a6fdbae",
+  "ciRun": "https://github.com/kimsoonil/CoreERP/actions/runs/46579645323",
+  "ciConclusion": "success",
+  "jobs": {
+    "browser": "success",
+    "backend": "success",
+    "sql-performance": "success",
+    "frontend": "success",
+    "docker": "success"
+  },
+  "tests": {
+    "java": 62,
+    "react": 80,
+    "playwright": 6,
+    "total": 148,
+    "netlifyConfigurationSeparate": 3
+  },
+  "reactCoverage": {
+    "lines": 97.3,
+    "coveredLines": 433,
+    "totalLines": 445,
+    "branches": 93.75,
+    "coveredBranches": 435,
+    "totalBranches": 464,
+    "scope": "All source TS/TSX; excludes tests/setup/type declarations; Playwright not included; local and CI line and branch percentages match"
+  },
+  "mobileBrowserChecks": {
+    "viewports": [
+      320,
+      390
+    ],
+    "product": [
+      "SKU opens edit dialog",
+      "No dialog horizontal overflow",
+      "Fractional price rejected with field error; no save"
+    ],
+    "inventory": [
+      "SKU opens current/reserved/available summary",
+      "Out-of-range adjustment blocked",
+      "No dialog horizontal overflow"
+    ],
+    "reports": [
+      "Quick last-30-day range",
+      "Chart period selection and amount status",
+      "No document horizontal overflow",
+      "Reversed date rejected and revenue summary hidden"
+    ]
+  },
+  "retainedBusinessFlow": {
+    "viewports": [
+      1280,
+      390
+    ],
+    "steps": [
+      "Purchase approval",
+      "Partial receipts 4+6",
+      "Reserve sales quantity 3",
+      "Ship and add 3000 revenue",
+      "Cancel shipment",
+      "Restore stock 10, reserved 0 and baseline revenue"
+    ]
+  },
+  "unitChecks": [
+    "Read-only stock role cannot adjust",
+    "Fractional price and safety stock",
+    "Zero/fractional/reserved-stock-violating adjustments",
+    "Whitespace-only adjustment reason",
+    "Missing/reversed dates and inclusive 366-day boundary",
+    "API error does not display zero sales",
+    "KST quick ranges and BigInt chart amounts"
+  ],
+  "remoteOwnerUiChecks": [
+    "SKU product editing opens",
+    "Price 1.5 shows field error; dialog closed without saving",
+    "SKU stock summary opens",
+    "Adjustment -1000001 shows field error; dialog closed without saving",
+    "Last 7 days selects 2026-11-25 through 2026-12-01",
+    "Selecting 2026-11-25 shows 348000 revenue and 3 shipments",
+    "From 2099-01-01 blocked, then restored with last 30 days"
+  ],
+  "deployment": {
+    "frontend": "https://coreerp-soonil.netlify.app/",
+    "netlifyDeployId": "6b0e5420b794b44eca3e2652",
+    "sourceCommit": "3ba360da38be7b28eb07bf0f411ffe1e7a6fdbae",
+    "ownerOnly": true,
+    "businessProductionPending": true,
+    "loginShellPublic": true,
+    "unauthenticatedProductApiStatus": 401,
+    "backendChanged": false,
+    "databaseChanged": false
+  },
+  "limitations": [
+    "Mobile screenshots and viewport checks use CI Chromium, not physical iOS/Android devices",
+    "Manual remote UI checks used desktop owner session without saving business changes",
+    "Existing game and Supabase data untouched"
+  ],
+  "initialCiFailure": {
+    "run": "https://github.com/kimsoonil/CoreERP/actions/runs/46578750258",
+    "cause": [
+      "Old gridcell SKU selector did not follow new accessible edit button",
+      "Required numeric field label exact match did not include required marker"
+    ],
+    "correction": "Use SKU button and spinbutton/textbox accessible roles; re-run all CI jobs"
+  }
+}
