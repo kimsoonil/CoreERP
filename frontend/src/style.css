@@ -399,3 +399,5 @@ a:focus-visible { outline: 3px solid #d59535; outline-offset: 3px; }
  .reports-page .two-grid { grid-template-columns: minmax(0,1fr); }
  .reports-page .MuiTypography-h6 { overflow-wrap: anywhere; }
 }
+
+.reports-page [role="status"] { word-break: keep-all; overflow-wrap: anywhere; line-height: 1.8; }

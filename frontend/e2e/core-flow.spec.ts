@@ -276,7 +276,7 @@ test("320·390px 상품·재고 폼과 매출 차트·기간 오류를 확인한
     await page.getByRole("spinbutton", { name: /^증감 수량/ }).fill("-1000001");
     await page.getByRole("textbox", { name: /^조정 사유/ }).fill("모바일 검증 · 저장하지 않음");
     await stockDialog.getByRole("button", { name: "조정 확정", exact: true }).click();
-    await expect(stockDialog.getByText("0이 아닌 정수로 입력하고 예약 재고보다 적게 차감하지 마세요.", { exact: true })).toBeVisible();
+    await expect(stockDialog.getByText("0이 아닌 정수(±1,000,000 이내)로 입력하세요. 현재고가 예약 수량보다 작아질 수 없습니다.", { exact: true })).toBeVisible();
     await expect.poll(() => stockDialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
     await page.screenshot({ path: `test-results/mobile-stock-${width}.png`, fullPage: false });
     await stockDialog.getByRole("button", { name: "닫기", exact: true }).click();

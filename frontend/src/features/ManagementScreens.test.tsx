@@ -483,7 +483,7 @@ it("재고 조정의 소수·예약 침해·공백 사유는 요청 전에 차�
   for (const value of ["0", "1.5", "-7"]) {
     fireEvent.change(within(dialog).getByLabelText(/^증감 수량/), { target: { value } });
     await user.click(within(dialog).getByRole("button", { name: "조정 확정" }));
-    expect(await within(dialog).findByText("0이 아닌 정수로 입력하고 예약 재고보다 적게 차감하지 마세요.")).toBeVisible();
+    expect(await within(dialog).findByText("0이 아닌 정수(±1,000,000 이내)로 입력하세요. 현재고가 예약 수량보다 작아질 수 없습니다.")).toBeVisible();
   }
   expect(await within(dialog).findByText("조정 사유를 1~200자로 입력해 주세요.")).toBeVisible();
   expect(request.mock.calls.filter(([, body]) => body !== undefined)).toHaveLength(0);

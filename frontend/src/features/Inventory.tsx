@@ -178,7 +178,7 @@ export default function Inventory({ user }: { user: User }) {
                 required
                 slotProps={{ htmlInput: { min: Math.max(-1000000, row ? row.reserved - row.onHand : -1000000), max: 1000000, step: 1 } }}
                 error={!!form.formState.errors.delta}
-                helperText={form.formState.errors.delta ? "0이 아닌 정수로 입력하고 예약 재고보다 적게 차감하지 마세요." : "입고 조정은 양수, 차감은 음수"}
+                helperText={form.formState.errors.delta ? "0이 아닌 정수(±1,000,000 이내)로 입력하세요. 현재고가 예약 수량보다 작아질 수 없습니다." : "입고 조정은 양수, 차감은 음수"}
               />
               <TextField
                 label="조정 사유"
