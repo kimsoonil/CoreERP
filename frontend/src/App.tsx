@@ -102,6 +102,7 @@ export default function App() {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   useEffect(() => setMobileMenuOpen(false), [location.pathname]);
+  const [expired, setExpired] = useState(false);
   const [user, setUser] = useState<User | null>(null),
     [ready, setReady] = useState(false),
     [logoutError, setLogoutError] = useState(""),
@@ -112,6 +113,7 @@ export default function App() {
       .catch(() => {})
       .finally(() => setReady(true));
     const expire = () => {
+      setExpired(true);
       setUser(null);
       client.clear();
     };
@@ -121,12 +123,13 @@ export default function App() {
   if (!ready) return <Loading />;
   if (!user)
     return (
-      <Login
+      <> {expired && <Alert severity="warning" role="alert">로그인이 만료되었습니다. 다시 로그인한 뒤 마지막 처리 결과를 확인해 주세요. 변경 요청을 자동으로 다시 보내지 않습니다.</Alert>}<Login
         done={(u) => {
           client.clear();
+          setExpired(false);
           setUser(u);
         }}
-      />
+      /></>
     );
   const allowed = (path: string) => {
     const m = menu.find((m) => m.path === path);

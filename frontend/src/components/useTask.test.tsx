@@ -38,3 +38,17 @@ it("업무 실패 시 성공 표시를 하지 않고 재시도 성공 후 조회
     client.clear();
   }
 });
+
+it("느린 작업을 같은 순간 연속 호출해도 한 번만 실행하고 실패 후에는 재시도한다", async () => {
+  const client=new QueryClient();let reject!: (e:Error)=>void;
+  const task=vi.fn(()=>new Promise<void>((_,r)=>{reject=r;}));
+  const {result,unmount}=renderHook(()=>useTask(),{wrapper:({children})=><QueryClientProvider client={client}>{children}</QueryClientProvider>});
+  try {
+    let first!:Promise<void>;
+    act(()=>{first=result.current.run(task);void result.current.run(task);void result.current.run(task);});
+    expect(task).toHaveBeenCalledTimes(1);expect(result.current.busy).toBe(true);
+    await act(async()=>{reject(new Error("연결 끊김"));await first;});
+    expect(result.current.error).toEqual(new Error("연결 끊김"));expect(result.current.message).toBe("");
+    await act(()=>result.current.run(async()=>{},"재시도 완료"));expect(result.current.message).toBe("재시도 완료");
+  } finally {unmount();client.clear();}
+});

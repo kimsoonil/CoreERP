@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Box, Button, Paper, TextField, Typography } from "@mui/material";
 import { login, type User } from "../api";
 import { ErrorNotice } from "../components/Common";
 export default function Login({ done }: { done: (u: User) => void }) {
+  const running = useRef(false);
   const {
       register,
       handleSubmit,
@@ -26,11 +27,14 @@ export default function Login({ done }: { done: (u: User) => void }) {
           <Box
             component="form"
             onSubmit={handleSubmit(async (values) => {
+              if (running.current) return;
+              running.current = true;
+              setError(null);
               try {
                 done(await login(values.username, values.password));
               } catch (e) {
                 setError(e);
-              }
+              } finally { running.current = false; }
             })}
             sx={{ display: "grid", gap: 2, mt: 3 }}
           >

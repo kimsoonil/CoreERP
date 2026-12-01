@@ -1,21 +1,28 @@
 import { useRef, useState } from "react";
+import { sessionRevision } from "../api";
 import { useQueryClient } from "@tanstack/react-query";
 export function useTask() {
+  const running = useRef(false);
   const client = useQueryClient(),
     [busy, setBusy] = useState(false),
     [error, setError] = useState<unknown>(null),
     [message, setMessage] = useState("");
   async function run(task: () => Promise<unknown>, message = "처리했습니다.") {
+    if (running.current) return;
+    running.current = true;
+    const expected = sessionRevision();
     setBusy(true);
     setError(null);
     setMessage("");
     try {
       await task();
+      if (expected !== sessionRevision()) return;
       await client.invalidateQueries();
-      setMessage(message);
+      if (expected === sessionRevision()) setMessage(message);
     } catch (e) {
-      setError(e);
+      if (expected === sessionRevision()) setError(e);
     } finally {
+      running.current = false;
       setBusy(false);
     }
   }

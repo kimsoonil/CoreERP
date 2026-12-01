@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Alert,
@@ -73,6 +73,7 @@ const stateLabel = (s: string) =>
     ABANDONED: "중단·재처리 대상",
   })[s] || s;
 export default function DailyBatch() {
+  const running = useRef(false);
   const client = useQueryClient(),
     [date, setDate] = useState(previousDate()),
     [from, setFrom] = useState(() => {
@@ -113,7 +114,8 @@ export default function DailyBatch() {
       enabled: !!selected,
     });
   async function run(businessDate: string) {
-    if (busy || !validDate(businessDate)) return;
+    if (running.current || !validDate(businessDate)) return;
+    running.current = true;
     setBusy(true);
     setError(null);
     setResult(null);
@@ -123,6 +125,7 @@ export default function DailyBatch() {
       setError(e);
     } finally {
       await client.invalidateQueries();
+      running.current = false;
       setBusy(false);
     }
   }

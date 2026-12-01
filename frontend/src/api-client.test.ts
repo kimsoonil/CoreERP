@@ -131,3 +131,49 @@ describe("HTTP 세션·CSRF 계약", () => {
     expect(fetchMock.mock.calls[3][0]).toBe("/api/auth/me");
   });
 });
+
+it("동시 변경 요청은 CSRF 발급을 하나로 합친다", async () => {
+  let release!: (r: Response) => void;
+  fetchMock.mockImplementation((path) => path === "/api/auth/csrf" ? new Promise<Response>(r => {release=r;}) : Promise.resolve(json({id:1})));
+  const {api}=await import("./api");
+  const first=api("/products",{}),second=api("/orders",{});
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+  release(json({token:"shared",header:"X-CSRF-TOKEN"}));
+  await Promise.all([first,second]);
+  expect(fetchMock.mock.calls.filter(([p]) => p === "/api/auth/csrf")).toHaveLength(1);
+});
+it("만료된 변경 요청의 403은 세션 확인 후 로그인 만료로 전환하고 재전송하지 않는다", async () => {
+  fetchMock.mockResolvedValueOnce(json({token:"old",header:"X-CSRF-TOKEN"})).mockResolvedValueOnce(json({code:"FORBIDDEN"},403)).mockResolvedValueOnce(json({},401));
+  const listener=vi.fn();window.addEventListener("session-expired",listener);
+  try {
+    const {api}=await import("./api");
+    await expect(api("/sales",{requestKey:"same"})).rejects.toMatchObject({status:401,code:"AUTH_REQUIRED"});
+    expect(listener).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls.filter(([p])=>p==="/api/sales")).toHaveLength(1);
+  } finally {window.removeEventListener("session-expired",listener);}
+});
+it("실제 권한 오류 403은 정상 세션을 로그아웃시키지 않는다", async () => {
+  fetchMock.mockResolvedValueOnce(json({message:"권한 없음",code:"FORBIDDEN"},403)).mockResolvedValueOnce(json({username:"admin",roles:["ADMIN"]}));
+  const listener=vi.fn();window.addEventListener("session-expired",listener);
+  try {const {api}=await import("./api"); await expect(api("/users")).rejects.toMatchObject({status:403,code:"FORBIDDEN"});expect(listener).not.toHaveBeenCalled();}
+  finally {window.removeEventListener("session-expired",listener);}
+});
+it.each([200,401])("재로그인 전에 보낸 느린 응답 %s은 새 세션과 캐시 결과를 바꾸지 않는다", async (status) => {
+  let release!: (r:Response)=>void;
+  fetchMock.mockImplementation(path => path==="/api/slow" ? new Promise<Response>(r=>{release=r;}) : Promise.resolve(path==="/api/auth/me" ? json({username:"admin",roles:["ADMIN"]}) : path==="/api/auth/login" ? new Response(null,{status:204}) : json({token:"new",header:"X-CSRF-TOKEN"})));
+  const listener=vi.fn();window.addEventListener("session-expired",listener);
+  try {
+    const {api,login}=await import("./api");const old=api("/slow");const rejected=expect(old).rejects.toMatchObject({code:"SESSION_CHANGED"});
+    await login("admin","test-only");release(json({private:"old"},status));await rejected;
+    expect(listener).not.toHaveBeenCalled();
+    expect(await api("/auth/me")).toMatchObject({username:"admin"});
+  } finally {window.removeEventListener("session-expired",listener);}
+});
+it("변경 응답 유실은 실패 확정 대신 결과 확인을 안내하고 자동 재전송하지 않는다", async () => {
+ fetchMock.mockResolvedValueOnce(json({token:"test",header:"X-CSRF-TOKEN"})).mockRejectedValueOnce(new TypeError("connection reset"));
+ const {api}=await import("./api");await expect(api("/sales",{requestKey:"stable"})).rejects.toMatchObject({status:0,code:"OUTCOME_UNKNOWN",message:expect.stringContaining("처리 결과를 확인")});
+ expect(fetchMock.mock.calls.filter(([p])=>p==="/api/sales")).toHaveLength(1);
+});
+it("조회 연결 실패는 재조회 안내를 표시한다", async()=>{
+ fetchMock.mockRejectedValueOnce(new TypeError("offline")); const {api}=await import("./api");await expect(api("/products")).rejects.toMatchObject({status:0,code:"NETWORK_ERROR"});
+});

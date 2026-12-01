@@ -34,11 +34,12 @@ async function navigate(page: Page, name: string) {
   }
   await page.getByRole("link", { name, exact: true }).click();
 }
-for (const width of [1280, 390]) {
-test(`${width}px 상품 등록 → 발주 승인 → 두 차례 부분 입고 → 판매 예약 → 출고 → 출고 취소`, async ({
+for (const {width, delay} of [{width:1280,delay:0},{width:390,delay:0},{width:390,delay:300}]) {
+test(`${width}px ${delay ? "API당 300ms 지연 · " : ""}상품 등록 → 발주 승인 → 두 차례 부분 입고 → 판매 예약 → 출고 → 출고 취소`, async ({
   page,
 }) => {
   await page.setViewportSize({ width, height: 844 });
+  if (delay) await page.route("**/api/**", async route => { await new Promise(r => setTimeout(r, delay)); await route.continue(); });
   const sku = "E2E-" + Date.now(),
     name = "브라우저 검증 부품";
   await login(page);

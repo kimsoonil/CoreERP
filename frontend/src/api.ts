@@ -69,6 +69,14 @@ export type SalesReport = {
   customers: CustomerSales[];
 };
 let csrf: { token: string; header: string } | undefined;
+let revision = 0;
+let tokenFlight: Promise<void> | undefined;
+export const sessionRevision = () => revision;
+function resetSession() { revision++; csrf = undefined; tokenFlight = undefined; }
+function checkSession(expected: number) {
+  if (expected !== revision) throw new ApiError("세션이 변경되어 이전 요청 결과를 표시하지 않습니다.", 409, "SESSION_CHANGED");
+}
+function expireSession() { resetSession(); window.dispatchEvent(new Event("session-expired")); }
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -80,16 +88,27 @@ export class ApiError extends Error {
   }
 }
 export async function token() {
-  const r = await fetch("/api/auth/csrf", { credentials: "same-origin" });
-  if (!r.ok) throw new Error("보안 토큰을 가져오지 못했습니다.");
-  csrf = await r.json();
+  if (tokenFlight) return tokenFlight;
+  const expected = revision;
+  const pending = (async () => {
+    const r = await fetch("/api/auth/csrf", { credentials: "same-origin" });
+    checkSession(expected);
+    if (!r.ok) throw new Error("보안 토큰을 가져오지 못했습니다.");
+    const value = await r.json();
+    checkSession(expected);
+    csrf = value;
+  })();
+  tokenFlight = pending;
+  try { await pending; } finally { if (tokenFlight === pending) tokenFlight = undefined; }
 }
 export async function api<T>(
   path: string,
   body?: unknown,
   method = body === undefined ? "GET" : "POST",
 ): Promise<T> {
+  const expected = revision;
   if (method !== "GET" && !csrf) await token();
+  checkSession(expected);
   const headers: Record<string, string> = {};
   if (method !== "GET") {
     headers[csrf!.header] = csrf!.token;
@@ -100,11 +119,22 @@ export async function api<T>(
     credentials: "same-origin",
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
+  }).catch(() => {
+    checkSession(expected);
+    throw new ApiError(method === "GET" ? "연결을 확인한 뒤 다시 조회해 주세요." : "응답을 확인하지 못했습니다. 목록·재고에서 처리 결과를 확인한 뒤 다시 시도해 주세요.", 0, method === "GET" ? "NETWORK_ERROR" : "OUTCOME_UNKNOWN");
   });
+  checkSession(expected);
   if (!r.ok) {
-    if (r.status === 401) {
-      csrf = undefined;
-      window.dispatchEvent(new Event("session-expired"));
+    if (r.status === 401) expireSession();
+    // CSRF is checked before authentication: an expired write may return 403.
+    // Probe authentication, but never automatically replay the write.
+    if (r.status === 403) {
+      const auth = await fetch("/api/auth/me", { credentials: "same-origin" });
+      checkSession(expected);
+      if (auth.status === 401) {
+        expireSession();
+        throw new ApiError("로그인이 만료되었습니다. 다시 로그인한 뒤 처리 결과를 확인해 주세요.", 401, "AUTH_REQUIRED");
+      }
     }
     let e;
     try {
@@ -117,13 +147,18 @@ export async function api<T>(
       e?.fieldErrors,
     );
   }
+  if (path === "/auth/logout") resetSession();
   if (r.status === 204 || r.headers.get("content-length") === "0")
     return undefined as T;
   const text = await r.text();
+  if (path !== "/auth/logout") checkSession(expected);
   return text ? JSON.parse(text) : (undefined as T);
 }
 export async function login(username: string, password: string) {
+  resetSession();
+  const expected = revision;
   await token();
+  checkSession(expected);
   const r = await fetch("/api/auth/login", {
     method: "POST",
     credentials: "same-origin",
@@ -133,11 +168,13 @@ export async function login(username: string, password: string) {
     },
     body: new URLSearchParams({ username, password }),
   });
+  checkSession(expected);
   if (!r.ok) {
     const e = await r.json();
     throw new ApiError(e.message || "로그인 실패", r.status, e.code);
   }
   await token();
+  checkSession(expected);
   return api<User>("/auth/me");
 }
 export const can = (user: User, ...roles: Role[]) =>
