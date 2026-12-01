@@ -1,0 +1,122 @@
+{
+  "verifiedAt": "2026-12-01",
+  "sourceCommit": "308037b475fc07b0317935d7fbdabd88d9ed44fe",
+  "ciRun": "https://github.com/kimsoonil/CoreERP/actions/runs/46657933552",
+  "localReactTests": 88,
+  "reactCoverage": {
+    "lines": {
+      "total": 463,
+      "covered": 450,
+      "skipped": 0,
+      "pct": 97.19
+    },
+    "statements": {
+      "total": 516,
+      "covered": 503,
+      "skipped": 0,
+      "pct": 97.48
+    },
+    "functions": {
+      "total": 243,
+      "covered": 232,
+      "skipped": 0,
+      "pct": 95.47
+    },
+    "branches": {
+      "total": 527,
+      "covered": 496,
+      "skipped": 0,
+      "pct": 94.11
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "checks": {
+    "viewports": [
+      320,
+      390
+    ],
+    "masters": [
+      "Supplier/customer/warehouse code edit",
+      "Invalid code and whitespace name rejected",
+      "Search reset",
+      "Dialog no horizontal overflow"
+    ],
+    "audit": [
+      "First-column read-only detail",
+      "Long multiline text wraps",
+      "No write request from detail"
+    ],
+    "batch": [
+      "Date validation and request blocking",
+      "First-column summary and execution detail",
+      "Actual API execution then SKIPPED on rerun",
+      "React injected failure then retry with pending locks and result"
+    ],
+    "retainedBusinessFlow": "1280/390 purchase, partial receipts, sales reservation, shipment/cancel, stock and sales restored"
+  },
+  "ownerOnly": true,
+  "businessProductionPending": true,
+  "backendChanged": false,
+  "databaseChanged": false,
+  "limitations": [
+    "320/390 CI Chromium, not physical mobile devices",
+    "Long/failure/pending retry UI tested by React mocks; actual success/duplicate tested with Java API in isolated CI DB",
+    "No failure injection or valid business writes on deployed owner data"
+  ],
+  "applicationSourceCommit": "9ba41e53e8a22120a5b90307bc239cb025988304",
+  "deployment": {
+    "frontend": "https://coreerp-soonil.netlify.app/",
+    "netlifyDeployId": "6b0ecce7766b3d68fb02209c",
+    "ownerOnly": true,
+    "businessProductionPending": true,
+    "loginShellPublic": true,
+    "unauthenticatedApiStatuses": {
+      "health": 200,
+      "warehouses": 401,
+      "audits": 401,
+      "batchRuns": 401
+    },
+    "sourceNote": "Application source unchanged between 9ba41e5 and 308037b; second commit waits for modal fade before screenshots",
+    "assets": [
+      {
+        "file": "DailyBatch-CZjhjDwH.js",
+        "status": 200,
+        "localRemoteExactMatch": true,
+        "sha256": "dd304a16ebd131aad1c972bf53c4326ae21acde303ec43ebc87a3206bc0fb0cb"
+      },
+      {
+        "file": "Masters-CaBIExeo.js",
+        "status": 200,
+        "localRemoteExactMatch": true,
+        "sha256": "5ad932856ba326a8be9e67c29cba45de73cbdd1676d19ee489cbb9f680adfb6d"
+      },
+      {
+        "file": "Operations-D1GT2PZQ.js",
+        "status": 200,
+        "localRemoteExactMatch": true,
+        "sha256": "174fcbb73ab4369faabe81542108cae6ac35fd8b77ebf808af512cb320fcc138"
+      }
+    ],
+    "manualOwnerSession": "Expired at post-deploy verification; public login shell checked; feature behavior verified with real API in isolated CI DB"
+  },
+  "ciConclusion": "success",
+  "jobs": {
+    "frontend": "success",
+    "sql-performance": "success",
+    "backend": "success",
+    "browser": "success",
+    "docker": "success"
+  },
+  "tests": {
+    "java": 62,
+    "react": 88,
+    "playwright": 7,
+    "total": 157,
+    "netlifyConfigurationSeparate": 3
+  }
+}

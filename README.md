@@ -6,7 +6,7 @@
 
 ## 소유자 전용 무료 데모
 
-[CoreERP 접속](https://coreerp-soonil.netlify.app/) · [실제 배포·업무 검증 기록](docs/deployment-free.md). Netlify + Render Free + 새 Neon Free DB를 사용합니다. 로그인 화면은 공개되며 ERP API는 소유자만 접근합니다. Java 62·React 80·Playwright 6개 통과, CI 5개 작업 성공. 무료 휴면·사용량 제한이 있으며 **업무용 운영 배포 전**입니다.
+[CoreERP 접속](https://coreerp-soonil.netlify.app/) · [실제 배포·업무 검증 기록](docs/deployment-free.md). Netlify + Render Free + 새 Neon Free DB를 사용합니다. 로그인 화면은 공개되며 ERP API는 소유자만 접근합니다. Java 62·React 88·Playwright 7개 통과, CI 5개 작업 성공. 무료 휴면·사용량 제한이 있으며 **업무용 운영 배포 전**입니다.
 
 ## 모바일 로그인·메뉴 후속 개선
 
@@ -19,6 +19,10 @@
 ## 상품·재고·매출 모바일 후속 개선
 
 [2026-12-01 실제 화면·검증](docs/mobile-stock-reports.md): SKU로 상품/재고 폼 열기, 예약 수량을 보호하는 조정 검증, 빠른 매출 기간·터치 차트·오류 표시를 보완했습니다. [CI 5개 작업 성공](https://github.com/kimsoonil/CoreERP/actions/runs/46579645323), Java 62·React 80·브라우저 6개(총 148개), React 라인 97.30%. 320px·390px 검사와 기존 전체 거래 흐름을 통과했습니다. 소유자 전용 무료 데모·업무용 운영 배포 전 상태를 유지합니다.
+
+## 거래처·창고·운영 화면 모바일 후속 개선
+
+[2026-12-01 개선·검증 자료](docs/mobile-operations.md): 거래처·창고 코드로 수정/검색 초기화, 첫 열의 감사 로그 상세, 집계 결과·실행 이력 상세와 실패 재처리, 날짜 오류 차단·모바일 상세 표를 보완했습니다. [최신 CI 5개 작업 성공](https://github.com/kimsoonil/CoreERP/actions/runs/46657933552), 총 157개 테스트·React 라인 97.19%. 소유자 전용 무료 데모·업무용 운영 배포 전 상태를 유지합니다.
 
 ## 빠르게 살펴보기
 
@@ -145,7 +149,7 @@ npm run test:e2e
 
 검증 항목: 초과 출고/예약 거부, 동시 요청 재고 정합성, 중복 출고 단일 차감, 부분 입고 초과 거부, 강제 DB 장애 전체 롤백, 권한·CSRF·계정 상태, 원본 거래와 SQL 집계 일치. 브라우저는 실제 API로 상품 생성 → 발주 → 두 번 부분 입고 → 판매 예약 → 출고 → 매출 +3,000원·1건 → 취소 후 재고·매출 원복, 모바일 메뉴, 1만 상품 페이지 이동·검색을 검사합니다.
 
-검증 완료: Java 단위·통합 테스트 62개, 프런트 단위·컴포넌트 테스트 61개, 브라우저 검사 4개. [GitHub Actions 5개 작업 전체 성공](https://github.com/kimsoonil/CoreERP/actions/runs/46219138077). CI는 같은 코드의 Testcontainers, 프런트, 브라우저, Docker 기동, SQL 벤치마크를 실행하며 원격 결과는 Actions 기록을 확인하세요. 미실행 검사를 통과했다고 간주하지 않습니다.
+최신 검증 완료: Java 단위·통합 테스트 62개, 프런트 단위·컴포넌트 테스트 88개, 브라우저 검사 7개(총 157개). [GitHub Actions 5개 작업 전체 성공](https://github.com/kimsoonil/CoreERP/actions/runs/46657933552). CI는 같은 코드의 Testcontainers, 프런트, 브라우저, Docker 기동, SQL 벤치마크를 실행하며 원격 결과는 Actions 기록을 확인하세요. 미실행 검사를 통과했다고 간주하지 않습니다.
 
 ## 설계·측정·포트폴리오 문서
 
