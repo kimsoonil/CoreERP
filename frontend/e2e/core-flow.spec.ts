@@ -186,6 +186,10 @@ test("상품 등록 → 발주 승인 → 두 차례 부분 입고 → 판매 �
 test("창고 담당자의 메뉴와 API 권한·모바일 레이아웃", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await login(page, "warehouse");
+  const menuToggle = page.getByRole("button", { name: "업무 메뉴 열기", exact: true });
+  await expect(menuToggle).toHaveAttribute("aria-expanded", "false");
+  await menuToggle.click();
+  await expect(page.getByRole("button", { name: "메뉴 닫기", exact: true })).toHaveAttribute("aria-expanded", "true");
   await expect(
     page.getByRole("link", { name: "사용자 관리", exact: true }),
   ).toHaveCount(0);
@@ -193,6 +197,8 @@ test("창고 담당자의 메뉴와 API 권한·모바일 레이아웃", async (
   await expect(
     page.getByRole("button", { name: "발주서 생성", exact: true }),
   ).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "업무 메뉴 열기", exact: true })).toHaveAttribute("aria-expanded", "false");
+  await page.getByRole("button", { name: "업무 메뉴 열기", exact: true }).click();
   expect((await page.request.get("/api/users")).status()).toBe(403);
   await expect(
     page.getByRole("link", { name: "일별 집계 배치", exact: true }),
@@ -200,6 +206,9 @@ test("창고 담당자의 메뉴와 API 권한·모바일 레이아웃", async (
   expect((await page.request.get("/api/batches/daily/runs")).status()).toBe(
     403,
   );
+  await page.getByRole("button", { name: "메뉴 닫기", exact: true }).click();
+  await page.setViewportSize({ width: 320, height: 740 });
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({
     path: "test-results/coreerp-mobile.png",
     fullPage: true,
