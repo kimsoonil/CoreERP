@@ -12,11 +12,14 @@ import {
   MenuItem,
   Stack,
   TextField,
+  Box,
+  Typography,
 } from "@mui/material";
 import { DataGrid, type GridColDef } from "@mui/x-data-grid";
 import { api, kst, today, type User } from "../api";
 import { Heading, ErrorNotice } from "../components/Common";
 import { useTask } from "../components/useTask";
+type AuditRow = { id: number; createdAt: string; actor: string; action: string; entityType: string; entityId: number | null; details: string | null };
 type UserRow = {
   id: number;
   username: string;
@@ -35,6 +38,7 @@ export default function Operations({
       new Date(Date.now() - 29 * 86400000).toISOString().slice(0, 10),
     ),
     [to, setTo] = useState(today()),
+    [audit, setAudit] = useState<AuditRow | null>(null),
     [creating, setCreating] = useState(false),
     [confirm, setConfirm] = useState<UserRow | null>(null),
     task = useTask(),
@@ -76,7 +80,8 @@ export default function Operations({
       { field: "referenceId", headerName: "참조 문서", width: 110 },
       { field: "actor", headerName: "처리자", width: 130 },
     ],
-    auditColumns: GridColDef[] = [
+    auditColumns: GridColDef<AuditRow>[] = [
+      { field: "detail", headerName: "상세", width: 100, sortable: false, renderCell: (p) => <Button aria-label={`감사 기록 ${p.row.id} 상세`} onClick={() => setAudit(p.row)}>상세</Button> },
       {
         field: "createdAt",
         headerName: "일시 · KST",
@@ -212,6 +217,20 @@ export default function Operations({
           columns={type === "audits" ? auditColumns : movementColumns}
         />
       )}
+      <Dialog className="document-dialog operations-detail" open={!!audit} onClose={() => setAudit(null)} fullWidth maxWidth="sm" aria-labelledby="audit-detail-title">
+        <DialogTitle id="audit-detail-title">감사 기록 상세</DialogTitle>
+        <DialogContent>
+          {audit && <Box component="dl" className="record-detail">
+            <dt>일시 · KST</dt><dd>{kst(audit.createdAt)}</dd>
+            <dt>사용자</dt><dd>{audit.actor}</dd>
+            <dt>작업</dt><dd>{audit.action}</dd>
+            <dt>대상</dt><dd>{audit.entityType} · {audit.entityId ?? "없음"}</dd>
+            <dt>세부 정보</dt><dd className="record-text">{audit.details || "세부 정보 없음"}</dd>
+          </Box>}
+          <Typography variant="body2" color="text.secondary">감사 기록은 읽기 전용입니다.</Typography>
+        </DialogContent>
+        <DialogActions><Button onClick={() => setAudit(null)}>닫기</Button></DialogActions>
+      </Dialog>
       <Dialog open={creating} onClose={() => !task.busy && setCreating(false)}>
         <form
           onSubmit={form.handleSubmit(

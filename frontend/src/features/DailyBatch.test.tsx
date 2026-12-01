@@ -280,3 +280,50 @@ it("상세 조회 오류를 모달 안에 표시하고 Escape로 닫는다", asy
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
   );
 });
+
+it("빈·역순·366일 초과 조회는 요청과 이전 결과 표시를 막고 최근 7일로 복구한다", async () => {
+  const user = mount();
+  await screen.findByText(/아직 집계하지 않은 날짜/);
+  const count = () => request.mock.calls.filter(([p]) => p.includes("summaries?")).length;
+  const before = count();
+  fireEvent.change(screen.getByLabelText("조회 시작일"), {target:{value:""}});
+  expect(screen.getByText("조회 시작일과 종료일을 선택해 주세요.")).toBeVisible();
+  fireEvent.change(screen.getByLabelText("조회 시작일"), {target:{value:"2099-01-01"}});
+  expect(screen.getByText("조회 시작일은 종료일보다 늦을 수 없습니다.")).toBeVisible();
+  fireEvent.change(screen.getByLabelText("조회 시작일"), {target:{value:"2000-01-01"}});
+  expect(screen.getByText("조회 기간은 양 끝 포함 최대 366일입니다.")).toBeVisible();
+  expect(count()).toBe(before);
+  expect(screen.queryByText(/아직 집계하지 않은 날짜/)).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", {name:"최근 7일 · 어제까지"}));
+  expect(screen.getByLabelText("조회 종료일")).toHaveValue(date);
+  expect(await screen.findByText(/아직 집계하지 않은 날짜/)).toBeVisible();
+});
+it("실행 날짜가 비거나 2000년 이전·미래면 실행을 차단한다", async () => {
+  mount();
+  for (const value of ["", "1999-12-31", "2099-01-01"]) {
+    fireEvent.change(screen.getByLabelText(/집계 기준일/), {target:{value}});
+    expect(screen.getByRole("button", {name:"집계 실행"})).toBeDisabled();
+    expect(screen.getByText(/2000-01-01부터 한국 시간/)).toBeVisible();
+    fireEvent.submit(screen.getByRole("button", {name:"집계 실행"}).closest("form")!);
+  }
+  expect(request.mock.calls.filter(([,b]) => b !== undefined)).toHaveLength(0);
+});
+it("실행 이력 상세에서 긴 오류를 읽고 실패 재처리 대기·실패·성공을 확인한다", async () => {
+  runs = [{ id: "failed-run-with-long-id", businessDate: date, status:"FAILED", sourceVersion:null, triggerType:"MANUAL", actor:"admin", startedAt:"2026-11-20T00:00:00Z", finishedAt:null, errorCode:"RECOVERY_".repeat(50) }];
+  execute = async () => {throw new ApiError("재처리 실패·이전 결과 보존",500,"FAILED");};
+  const user = mount();
+  await user.click(await screen.findByRole("button", {name: date + " 실행 failed-run-with-long-id 상세"}));
+  const dialog = screen.getByRole("dialog");
+  expect(within(dialog).getByText(/RECOVERY_/)).toBeVisible();
+  expect(within(dialog).getByText(/미종료/)).toBeVisible();
+  await user.click(within(dialog).getByRole("button", {name:"이 날짜 재처리"}));
+  expect(await within(dialog).findByText("재처리 실패·이전 결과 보존")).toBeVisible();
+  const deferred = pending<unknown>(); execute = () => deferred.promise;
+  await user.click(within(dialog).getByRole("button", {name:"이 날짜 재처리"}));
+  expect(within(dialog).getByRole("button", {name:"재처리 중…"})).toBeDisabled();
+  expect(within(dialog).getByRole("button", {name:"닫기"})).toBeDisabled();
+  deferred.resolve({runId:"retried-ui", businessDate:date,status:"SKIPPED",sourceVersion:1});
+  expect(await within(dialog).findByRole("status")).toHaveTextContent("변경 없음");
+  await user.click(within(dialog).getByRole("button", {name:"닫기"}));
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+});

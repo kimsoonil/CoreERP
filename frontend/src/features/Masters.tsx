@@ -62,7 +62,7 @@ export default function Masters({ type, user }: { type: Kind; user: User }) {
       field: isProduct ? "sku" : "code",
       headerName: isProduct ? "SKU" : "코드",
       width: 155,
-      renderCell: (p) => editable && p.row.active ? <Button className="document-number" aria-label={`${isProduct ? "상품" : "기준정보"} ${p.value} 수정 열기`} onClick={() => open(p.row)}>{p.value}</Button> : <span>{p.value}</span>,
+      renderCell: (p) => editable && p.row.active ? <Button className="document-number" aria-label={`${isProduct ? "상품" : title} ${p.value} 수정 열기`} onClick={() => open(p.row)}>{p.value}</Button> : <span>{p.value}</span>,
     },
     { field: "name", headerName: "이름", minWidth: 210, flex: 1 },
     ...(isProduct
@@ -132,7 +132,7 @@ export default function Masters({ type, user }: { type: Kind; user: User }) {
         component="form"
         onSubmit={(e) => {
           e.preventDefault();
-          setQuery(search);
+          setQuery(search.trim());
         }}
       >
         <TextField
@@ -144,6 +144,7 @@ export default function Masters({ type, user }: { type: Kind; user: User }) {
         <Button variant="outlined" type="submit">
           검색
         </Button>
+        {(search || query) && <Button variant="text" onClick={() => { setSearch(""); setQuery(""); }}>검색 초기화</Button>}
         {editable && (
           <Button variant="contained" onClick={() => open()}>
             등록
@@ -267,6 +268,7 @@ export default function Masters({ type, user }: { type: Kind; user: User }) {
         <DialogContent>
           {confirm?.name}의 신규 거래 사용을 중지합니다. 과거 거래 이력은
           보존됩니다.
+          <ErrorNotice error={task.error} />
         </DialogContent>
         <DialogActions>
           <Button disabled={task.busy} onClick={() => setConfirm(null)}>닫기</Button>

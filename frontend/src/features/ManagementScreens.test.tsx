@@ -524,3 +524,48 @@ it("빠른 기간 선택은 한국 날짜 기준으로 바꾸고 차트 선택 �
     expect(screen.getByLabelText("종료일")).toHaveValue(end);
   }
 });
+
+it.each(["suppliers", "customers", "warehouses"] as const)("%s 코드로 편집하고 잘못된 코드·공백 이름을 막으며 검색 초기화한다", async (type) => {
+  const user = mount(<Masters type={type} user={admin} />);
+  await user.click(await screen.findByRole("button", { name: /W-1 수정 열기/ }));
+  const dialog = screen.getByRole("dialog");
+  const code = within(dialog).getByRole("textbox", { name: /^코드/ });
+  await user.clear(code); await user.type(code, "한글 코드");
+  await user.clear(within(dialog).getByRole("textbox", { name: /^이름/ }));
+  await user.type(within(dialog).getByRole("textbox", { name: /^이름/ }), "   ");
+  await user.click(within(dialog).getByRole("button", { name: "저장" }));
+  expect(await within(dialog).findByText(/영문·숫자·밑줄/)).toBeVisible();
+  expect(within(dialog).getByText(/공백만 입력/)).toBeVisible();
+  expect(request.mock.calls.filter(([,b]) => b !== undefined)).toHaveLength(0);
+  expect(code).toHaveAttribute("maxlength", "40");
+  await user.click(within(dialog).getByRole("button", { name: "닫기" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  await user.type(screen.getByLabelText("코드 또는 이름 검색"), "W-1");
+  await user.click(screen.getByRole("button", { name: "검색" }));
+  await waitFor(() => expect(request.mock.calls.some(([p]) => p.includes("q=W-1"))).toBe(true));
+  await user.click(screen.getByRole("button", { name: "검색 초기화" }));
+  expect(screen.getByLabelText("코드 또는 이름 검색")).toHaveValue("");
+});
+it("감사 로그는 첫 열에서 긴 기록과 빈 대상 ID를 읽고 닫으며 API 변경을 보내지 않는다", async () => {
+  request.mockResolvedValue({ items: [{ id: 91, createdAt: "2026-11-20T01:00:00Z", actor: "admin", action: "LOGIN", entityType: "USER", entityId: null, details: "긴 합성 감사 기록\n" + "trace-".repeat(80) }], total: 1 });
+  const user = mount(<Operations type="audits" user={admin} />);
+  await user.click(await screen.findByRole("button", { name: "감사 기록 91 상세" }));
+  const dialog = screen.getByRole("dialog");
+  expect(within(dialog).getByText(/긴 합성 감사 기록/)).toBeVisible();
+  expect(within(dialog).getByText("USER · 없음")).toBeVisible();
+  expect(within(dialog).getByText("감사 기록은 읽기 전용입니다.")).toBeVisible();
+  await user.click(within(dialog).getByRole("button", { name: "닫기" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  expect(request.mock.calls.filter(([,b]) => b !== undefined)).toHaveLength(0);
+});
+it("거래처 중지 실패 안내는 확인 창에서 읽을 수 있고 닫으면 변경하지 않는다", async () => {
+  change = async () => { throw new ApiError("거래처 중지 실패", 500, "FAILED"); };
+  const user = mount(<Masters type="suppliers" user={admin} />);
+  await user.click(await screen.findByRole("button", {name:"사용 중지"}));
+  const dialog = screen.getByRole("dialog");
+  await user.click(within(dialog).getByRole("button", {name:"사용 중지"}));
+  expect(await within(dialog).findByText("거래처 중지 실패")).toBeVisible();
+  await user.click(within(dialog).getByRole("button", {name:"닫기"}));
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  expect(request.mock.calls.filter(([, ,m]) => m === "DELETE")).toHaveLength(1);
+});

@@ -26,6 +26,7 @@ import {
   money,
   kst,
   previousDate,
+  today,
   type ProductSales,
   type CustomerSales,
 } from "../api";
@@ -80,15 +81,26 @@ export default function DailyBatch() {
       return d;
     }),
     [to, setTo] = useState(previousDate()),
+    [selectedRun, setSelectedRun] = useState<Run | null>(null),
     [selected, setSelected] = useState<string | null>(null),
     [busy, setBusy] = useState(false),
     [error, setError] = useState<unknown>(null),
     [result, setResult] = useState<Result | null>(null);
+  const days = (Date.parse(to + "T00:00:00Z") - Date.parse(from + "T00:00:00Z")) / 86400000;
+  const periodError = !from || !to ? "조회 시작일과 종료일을 선택해 주세요." : !Number.isFinite(days) || days < 0 ? "조회 시작일은 종료일보다 늦을 수 없습니다." : days > 365 ? "조회 기간은 양 끝 포함 최대 366일입니다." : "";
+  const validDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value) && value >= "2000-01-01" && value < today();
+  const dateError = validDate(date) ? "" : "2000-01-01부터 한국 시간 기준 어제까지 선택해 주세요.";
+  function recentWeek() {
+    const end = previousDate();
+    let start = end;
+    for (let i = 0; i < 6; i++) start = previousDate(start);
+    setFrom(start); setTo(end);
+  }
   const q = useQuery({
       queryKey: ["daily-summaries", from, to],
       queryFn: () =>
         api<Summary[]>("/batches/daily/summaries?from=" + from + "&to=" + to),
-      enabled: !!from && !!to,
+      enabled: !periodError,
     }),
     detail = useQuery({
       queryKey: ["daily-summary-detail", selected],
@@ -101,6 +113,7 @@ export default function DailyBatch() {
       enabled: !!selected,
     });
   async function run(businessDate: string) {
+    if (busy || !validDate(businessDate)) return;
     setBusy(true);
     setError(null);
     setResult(null);
@@ -114,7 +127,7 @@ export default function DailyBatch() {
     }
   }
   const columns: GridColDef<Summary>[] = [
-    { field: "businessDate", headerName: "기준일 · KST", width: 145 },
+    { field: "businessDate", headerName: "기준일 · KST", width: 150, renderCell: (p) => <Button className="document-number" aria-label={p.row.businessDate + " 집계 상세"} onClick={() => setSelected(p.row.businessDate)}>{p.value}</Button> },
     {
       field: "salesAmount",
       headerName: "출고 매출",
@@ -139,29 +152,31 @@ export default function DailyBatch() {
     },
     { field: "sourceVersion", headerName: "집계 버전", width: 100 },
     { field: "currentSourceVersion", headerName: "원본 버전", width: 100 },
-    {
-      field: "action",
-      headerName: "상세",
-      width: 85,
-      renderCell: (p) => (
-        <Button
-          size="small"
-          aria-label={p.row.businessDate + " 집계 상세"}
-          onClick={() => setSelected(p.row.businessDate)}
-        >
-          보기
-        </Button>
-      ),
-    },
+
   ];
   const historyColumns: GridColDef<Run>[] = [
+    { field: "businessDate", headerName: "기준일 · 실행 상세", width: 155, renderCell: (p) => <Button className="document-number" aria-label={`${p.row.businessDate} 실행 ${p.row.id} 상세`} onClick={() => { setSelectedRun(p.row); setError(null); setResult(null); }}>{p.value}</Button> },
+    {
+      field: "retry",
+      headerName: "재처리",
+      width: 100,
+      renderCell: (p) =>
+        ["FAILED", "ABANDONED"].includes(p.row.status) ? (
+          <Button
+            size="small"
+            disabled={busy}
+            onClick={() => void run(p.row.businessDate)}
+          >
+            재처리
+          </Button>
+        ) : null,
+    },
     {
       field: "startedAt",
       headerName: "시작 · KST",
       width: 180,
       renderCell: (p) => kst(p.value),
     },
-    { field: "businessDate", headerName: "기준일", width: 130 },
     {
       field: "status",
       headerName: "결과",
@@ -189,31 +204,18 @@ export default function DailyBatch() {
       minWidth: 220,
       flex: 1,
     },
-    {
-      field: "retry",
-      headerName: "재처리",
-      width: 100,
-      renderCell: (p) =>
-        ["FAILED", "ABANDONED"].includes(p.row.status) ? (
-          <Button
-            size="small"
-            disabled={busy}
-            onClick={() => void run(p.row.businessDate)}
-          >
-            재처리
-          </Button>
-        ) : null,
-    },
+
   ];
   return (
-    <>
+    <Box className="batch-page">
       <Heading
         title="일별 집계 배치"
         description="한국 시간 기준 어제까지 처리합니다. 실시간 원본 통계와 분리된 집계 결과·실행 이력을 확인하세요."
       />
-      <Paper variant="outlined" sx={{ p: 3, mb: 3 }}>
+      <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 }, mb: 3 }}>
         <Stack
           component="form"
+          noValidate
           direction={{ xs: "column", sm: "row" }}
           spacing={2}
           onSubmit={(e) => {
@@ -232,8 +234,10 @@ export default function DailyBatch() {
             }}
             required
             disabled={busy}
+            error={!!dateError}
+            helperText={dateError || undefined}
           />
-          <Button type="submit" variant="contained" disabled={busy}>
+          <Button type="submit" variant="contained" disabled={busy || !!dateError}>
             {busy ? "집계 중…" : "집계 실행"}
           </Button>
           <Button
@@ -260,6 +264,7 @@ export default function DailyBatch() {
           </Alert>
         )}
       </Paper>
+      <Button variant="outlined" onClick={recentWeek} sx={{ mb: 2 }}>최근 7일 · 어제까지</Button>
       <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ mb: 2 }}>
         <TextField
           type="date"
@@ -279,18 +284,21 @@ export default function DailyBatch() {
       <Typography variant="h6" sx={{ mb: 2 }}>
         일별 집계 결과
       </Typography>
-      <ErrorNotice error={q.error} />
-      {q.data?.length === 0 && (
+      {periodError && <Alert severity="warning" sx={{ mb: 2 }}>{periodError}</Alert>}
+      {!periodError && <ErrorNotice error={q.error} />}
+      {!periodError && !q.error && q.data?.length === 0 && (
         <Alert severity="info" sx={{ mb: 2 }}>
           아직 집계하지 않은 날짜는 표시되지 않습니다. 거래가 없는 날짜도
           실행하면 0으로 기록됩니다.
         </Alert>
       )}
       <DataGrid
-        rows={q.data || []}
+        rows={periodError || q.error ? [] : q.data || []}
         columns={columns}
         getRowId={(r) => r.businessDate}
-        loading={q.isFetching}
+        loading={!periodError && q.isFetching}
+        disableColumnSorting
+        localeText={{ noRowsLabel: periodError ? "조회 기간을 확인해 주세요." : "집계 결과가 없습니다.", paginationRowsPerPage: "페이지당 행:" }}
         disableRowSelectionOnClick
         sx={{ height: 400, mb: 4 }}
       />
@@ -303,7 +311,27 @@ export default function DailyBatch() {
         확인합니다.
       </Alert>
       <ServerTable<Run> path="/batches/daily/runs" columns={historyColumns} />
+      <Dialog className="document-dialog" open={!!selectedRun} onClose={() => !busy && setSelectedRun(null)} fullWidth maxWidth="sm" aria-labelledby="batch-run-title">
+        <DialogTitle id="batch-run-title">집계 실행 이력 상세</DialogTitle>
+        <DialogContent>
+          {selectedRun && <Box component="dl" className="record-detail">
+            <dt>기준일 · KST</dt><dd>{selectedRun.businessDate}</dd>
+            <dt>결과</dt><dd>{stateLabel(selectedRun.status)}</dd>
+            <dt>실행 ID</dt><dd>{selectedRun.id}</dd>
+            <dt>실행자 · 방식</dt><dd>{selectedRun.actor} · {selectedRun.triggerType}</dd>
+            <dt>시작 · 종료</dt><dd>{kst(selectedRun.startedAt)} · {selectedRun.finishedAt ? kst(selectedRun.finishedAt) : "미종료"}</dd>
+            <dt>오류·복구 코드</dt><dd className="record-text">{selectedRun.errorCode || "없음"}</dd>
+          </Box>}
+          <ErrorNotice error={error} />
+          {result && <Alert role="status" severity="success">{result.status === "SKIPPED" ? "변경 없음" : "집계 완료"} · {result.businessDate} · {result.runId}</Alert>}
+        </DialogContent>
+        <DialogActions>
+          <Button disabled={busy} onClick={() => setSelectedRun(null)}>닫기</Button>
+          {selectedRun && ["FAILED", "ABANDONED"].includes(selectedRun.status) && <Button variant="contained" disabled={busy || !validDate(selectedRun.businessDate)} onClick={() => void run(selectedRun.businessDate)}>{busy ? "재처리 중…" : "이 날짜 재처리"}</Button>}
+        </DialogActions>
+      </Dialog>
       <Dialog
+        className="document-dialog batch-detail"
         open={!!selected}
         onClose={() => setSelected(null)}
         fullWidth
@@ -318,7 +346,7 @@ export default function DailyBatch() {
           ) : (
             detail.data && (
               <>
-                <Stack direction="row" spacing={2} sx={{ mb: 2 }}>
+                <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ mb: 2 }}>
                   <Chip
                     label={
                       detail.data.summary.stale
@@ -339,7 +367,7 @@ export default function DailyBatch() {
                 <Typography variant="h6" sx={{ mt: 3 }}>
                   상품별 매출 · 상위 100개
                 </Typography>
-                <TableContainer>
+                <TableContainer tabIndex={0} role="region" aria-label="집계 상세 매출 표">
                   <Table size="small">
                     <TableHead>
                       <TableRow>
@@ -362,7 +390,7 @@ export default function DailyBatch() {
                 <Typography variant="h6" sx={{ mt: 3 }}>
                   고객사별 매출 · 상위 100개
                 </Typography>
-                <TableContainer>
+                <TableContainer tabIndex={0} role="region" aria-label="집계 상세 매출 표">
                   <Table size="small">
                     <TableHead>
                       <TableRow>
@@ -390,6 +418,6 @@ export default function DailyBatch() {
           <Button onClick={() => setSelected(null)}>닫기</Button>
         </DialogActions>
       </Dialog>
-    </>
+    </Box>
   );
 }

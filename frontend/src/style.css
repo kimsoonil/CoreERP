@@ -401,3 +401,20 @@ a:focus-visible { outline: 3px solid #d59535; outline-offset: 3px; }
 }
 
 .reports-page [role="status"] { word-break: keep-all; overflow-wrap: anywhere; line-height: 1.8; }
+
+/* Operations: keep long audit data and batch details inside mobile dialogs. */
+.record-detail { margin: 0 0 20px; }
+.record-detail dt { color: #5d6c78; font-size: 13px; margin-top: 16px; }
+.record-detail dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.record-detail .record-text { white-space: pre-wrap; line-height: 1.7; }
+.batch-page { min-width: 0; }
+.batch-page [role="status"] { overflow-wrap: anywhere; }
+.batch-detail .MuiTableContainer-root { max-width: 100%; overflow-x: auto; }
+.batch-detail .MuiTable-root { min-width: 340px; }
+.batch-detail .MuiTableCell-root:first-child { overflow-wrap: anywhere; }
+.batch-detail .MuiTableCell-alignRight { white-space: nowrap; }
+@media (max-width: 600px) {
+ .batch-page input { min-width: 0; font-size: 16px; }
+ .batch-page .MuiButton-root, .operations-detail .MuiButton-root { min-height: 44px; }
+ .batch-page .MuiTypography-h6 { overflow-wrap: anywhere; }
+}
