@@ -452,3 +452,75 @@ it("잠긴 계정의 활성화 실패는 모달에 표시하고 같은 상태 �
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
   );
 });
+
+it("상품 SKU에서 수정 폼을 열고 소수 판매가·안전재고를 필드에서 안내한다", async () => {
+  const user = mount(<Masters type="products" user={admin}/>);
+  await user.click(await screen.findByRole("button", { name: "상품 SKU-1 수정 열기" }));
+  const dialog = screen.getByRole("dialog");
+  fireEvent.change(within(dialog).getByLabelText(/^판매가/), { target: { value: "1.5" } });
+  fireEvent.change(within(dialog).getByLabelText(/^안전재고/), { target: { value: "0.5" } });
+  await user.click(within(dialog).getByRole("button", { name: "저장" }));
+  expect(await within(dialog).findByText("0~1,000,000,000 사이의 정수로 입력해 주세요.")).toBeVisible();
+  expect(await within(dialog).findByText("0~1,000,000 사이의 정수로 입력해 주세요.")).toBeVisible();
+  expect(request.mock.calls.filter(([, body]) => body !== undefined)).toHaveLength(0);
+});
+it("조회 역할도 SKU로 재고 요약을 열지만 조정 입력·확정은 제공하지 않는다", async () => {
+  const user = mount(<Inventory user={{ username: "sales", roles: ["SALES"] }}/>);
+  await user.click(await screen.findByRole("button", { name: "SKU-1 재고 상세 열기" }));
+  const dialog = screen.getByRole("dialog");
+  expect(within(dialog).getByRole("status")).toHaveTextContent("가용 재고 6개 · 안전재고 8개");
+  expect(within(dialog).queryByLabelText(/^증감 수량/)).not.toBeInTheDocument();
+  expect(within(dialog).queryByRole("button", { name: "조정 확정" })).not.toBeInTheDocument();
+  fireEvent.submit(dialog.querySelector("form")!);
+  expect(request.mock.calls.filter(([, body]) => body !== undefined)).toHaveLength(0);
+  await user.click(within(dialog).getByRole("button", { name: "닫기" }));
+});
+it("재고 조정의 소수·예약 침해·공백 사유는 요청 전에 차단한다", async () => {
+  const user = mount(<Inventory user={admin}/>);
+  await user.click(await screen.findByRole("button", { name: "SKU-1 재고 상세 열기" }));
+  const dialog = screen.getByRole("dialog");
+  await user.type(within(dialog).getByLabelText(/^조정 사유/), "   ");
+  for (const value of ["0", "1.5", "-7"]) {
+    fireEvent.change(within(dialog).getByLabelText(/^증감 수량/), { target: { value } });
+    await user.click(within(dialog).getByRole("button", { name: "조정 확정" }));
+    expect(await within(dialog).findByText("0이 아닌 정수로 입력하고 예약 재고보다 적게 차감하지 마세요.")).toBeVisible();
+  }
+  expect(await within(dialog).findByText("조정 사유를 1~200자로 입력해 주세요.")).toBeVisible();
+  expect(request.mock.calls.filter(([, body]) => body !== undefined)).toHaveLength(0);
+});
+it("매출 기간의 빈 값·역순·367일은 조회를 막고 366일 경계는 허용한다", async () => {
+  mount(<Reports/>);
+  await screen.findByRole("group", { name: "기간별 매출 차트" });
+  fireEvent.change(screen.getByLabelText("시작일"), { target: { value: "" } });
+  expect(await screen.findByRole("alert")).toHaveTextContent("시작일과 종료일을 선택");
+  expect(screen.queryByText("기간 출고 매출")).not.toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("시작일"), { target: { value: "2026-01-01" } });
+  fireEvent.change(screen.getByLabelText("종료일"), { target: { value: "2027-01-01" } });
+  await waitFor(() => expect(request).toHaveBeenCalledWith("/reports/sales?from=2026-01-01&to=2027-01-01&unit=day"));
+  fireEvent.change(screen.getByLabelText("종료일"), { target: { value: "2027-01-02" } });
+  expect(await screen.findByRole("alert")).toHaveTextContent("최대 366일");
+  expect(request.mock.calls.some(([path]) => path.includes("to=2027-01-02"))).toBe(false);
+  fireEvent.change(screen.getByLabelText("종료일"), { target: { value: "2025-12-31" } });
+  expect(await screen.findByRole("alert")).toHaveTextContent("시작일은 종료일보다");
+});
+it("매출 조회 실패를 0원 실적으로 표시하지 않는다", async () => {
+  request.mockRejectedValue(new Error("매출 조회 실패"));
+  mount(<Reports/>);
+  expect(await screen.findByRole("alert")).toHaveTextContent("매출 조회 실패");
+  expect(screen.queryByText("기간 출고 매출")).not.toBeInTheDocument();
+  expect(screen.queryByText("0원")).not.toBeInTheDocument();
+});
+it("빠른 기간 선택은 한국 날짜 기준으로 바꾸고 차트 선택 금액을 표시한다", async () => {
+  const user = mount(<Reports/>);
+  await user.click(await screen.findByRole("button", { name: "2026-11-20 매출 9,007,199,254,740,993원 출고 2건" }));
+  expect(screen.getByRole("status")).toHaveTextContent("선택 기간 2026-11-20 · 9,007,199,254,740,993원 · 출고 2건");
+  const end = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul" }).format(new Date());
+  for (const [name, days] of [["최근 7일", 7], ["최근 30일", 30], ["이번 달", 0]] as const) {
+    await user.click(screen.getByRole("button", { name }));
+    const value = new Date(end + "T00:00:00Z");
+    value.setUTCDate(value.getUTCDate() + 1 - days);
+    const start = days === 0 ? end.slice(0,7) + "-01" : value.toISOString().slice(0,10);
+    expect(screen.getByLabelText("시작일")).toHaveValue(start);
+    expect(screen.getByLabelText("종료일")).toHaveValue(end);
+  }
+});

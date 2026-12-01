@@ -380,3 +380,22 @@ a:focus-visible { outline: 3px solid #d59535; outline-offset: 3px; }
  .document-confirm .MuiDialog-paper { margin: 12px; width: calc(100% - 24px); }
  .document-confirm .MuiDialogActions-root .MuiButton-root { min-height: 44px; }
 }
+
+.reports-page, .reports-page .MuiPaper-root { min-width: 0; }
+.reports-page .MuiTypography-h4 { overflow-wrap: anywhere; }
+.reports-page .MuiTableContainer-root { overflow-x: auto; }
+.reports-page .MuiTable-root { min-width: 340px; }
+.reports-page .MuiTableCell-root { font-variant-numeric: tabular-nums; }
+.reports-page .MuiTableCell-root:first-child { overflow-wrap: anywhere; }
+.reports-page .MuiTableCell-alignRight { white-space: nowrap; }
+.sales-chart > .sales-bar { flex: 1; min-width: 56px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; padding: 0 0 25px; border: 0; background: none; color: inherit; cursor: pointer; font: inherit; }
+.sales-chart .sales-bar[aria-pressed="true"] span { background: #174e67; }
+.sales-chart .sales-bar:focus-visible { outline: 2px solid #174e67; outline-offset: -2px; }
+@media (max-width: 600px) {
+ .reports-page .MuiPaper-root { padding: 18px 14px; }
+ .reports-page .MuiButton-root { min-height: 44px; }
+ .reports-page input { font-size: 16px; min-width: 0; }
+ .reports-page .metric-grid { min-width: 0; }
+ .reports-page .two-grid { grid-template-columns: minmax(0,1fr); }
+ .reports-page .MuiTypography-h6 { overflow-wrap: anywhere; }
+}

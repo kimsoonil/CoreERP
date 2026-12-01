@@ -62,6 +62,7 @@ export default function Masters({ type, user }: { type: Kind; user: User }) {
       field: isProduct ? "sku" : "code",
       headerName: isProduct ? "SKU" : "코드",
       width: 155,
+      renderCell: (p) => editable && p.row.active ? <Button className="document-number" aria-label={`${isProduct ? "상품" : "기준정보"} ${p.value} 수정 열기`} onClick={() => open(p.row)}>{p.value}</Button> : <span>{p.value}</span>,
     },
     { field: "name", headerName: "이름", minWidth: 210, flex: 1 },
     ...(isProduct
@@ -125,7 +126,7 @@ export default function Masters({ type, user }: { type: Kind; user: User }) {
         description="업무에 사용할 기준정보를 등록·수정하고, 사용하지 않는 항목은 이력을 보존하며 중지합니다."
       />
       <Stack
-        direction="row"
+        direction={{ xs: "column", sm: "row" }}
         spacing={2}
         sx={{ mb: 2 }}
         component="form"
@@ -162,12 +163,13 @@ export default function Masters({ type, user }: { type: Kind; user: User }) {
         columns={columns}
       />
       <Dialog
+        className="document-dialog"
         open={editing !== undefined}
         onClose={() => !task.busy && setEditing(undefined)}
         fullWidth
         maxWidth="sm"
       >
-        <form
+        <form noValidate
           onSubmit={form.handleSubmit(
             (values) =>
               void task.run(async () => {
@@ -200,11 +202,17 @@ export default function Masters({ type, user }: { type: Kind; user: User }) {
                   pattern: /^[A-Za-z0-9_-]+$/,
                   maxLength: 40,
                 })}
+                slotProps={{ htmlInput: { maxLength: 40, autoCapitalize: "none", spellCheck: false } }}
+                error={!!form.formState.errors[isProduct ? "sku" : "code"]}
+                helperText={form.formState.errors[isProduct ? "sku" : "code"] ? "영문·숫자·밑줄·하이픈, 최대 40자로 입력해 주세요." : undefined}
                 required
               />
               <TextField
                 label="이름"
-                {...form.register("name", { required: true, maxLength: 120 })}
+                {...form.register("name", { required: true, maxLength: 120, validate: (v) => !!v.trim() })}
+                slotProps={{ htmlInput: { maxLength: 120 } }}
+                error={!!form.formState.errors.name}
+                helperText={form.formState.errors.name ? "공백만 입력할 수 없습니다. 이름은 최대 120자입니다." : undefined}
                 required
               />
               {isProduct && (
@@ -212,25 +220,31 @@ export default function Masters({ type, user }: { type: Kind; user: User }) {
                   <TextField
                     label="판매가"
                     type="number"
-                    slotProps={{ htmlInput: { min: 0, max: 1000000000 } }}
+                    slotProps={{ htmlInput: { min: 0, max: 1000000000, step: 1, inputMode: "numeric" } }}
                     {...form.register("price", {
                       required: true,
                       valueAsNumber: true,
                       min: 0,
                       max: 1000000000,
+                      validate: (v) => Number.isInteger(v),
                     })}
+                    error={!!form.formState.errors.price}
+                    helperText={form.formState.errors.price ? "0~1,000,000,000 사이의 정수로 입력해 주세요." : undefined}
                     required
                   />
                   <TextField
                     label="안전재고"
                     type="number"
-                    slotProps={{ htmlInput: { min: 0, max: 1000000 } }}
+                    slotProps={{ htmlInput: { min: 0, max: 1000000, step: 1, inputMode: "numeric" } }}
                     {...form.register("safetyStock", {
                       required: true,
                       valueAsNumber: true,
                       min: 0,
                       max: 1000000,
+                      validate: (v) => Number.isInteger(v),
                     })}
+                    error={!!form.formState.errors.safetyStock}
+                    helperText={form.formState.errors.safetyStock ? "0~1,000,000 사이의 정수로 입력해 주세요." : undefined}
                     required
                   />
                 </>
@@ -248,14 +262,14 @@ export default function Masters({ type, user }: { type: Kind; user: User }) {
           </DialogActions>
         </form>
       </Dialog>
-      <Dialog open={!!confirm} onClose={() => setConfirm(null)}>
+      <Dialog className="document-confirm" open={!!confirm} onClose={() => !task.busy && setConfirm(null)}>
         <DialogTitle>사용 중지 확인</DialogTitle>
         <DialogContent>
           {confirm?.name}의 신규 거래 사용을 중지합니다. 과거 거래 이력은
           보존됩니다.
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setConfirm(null)}>닫기</Button>
+          <Button disabled={task.busy} onClick={() => setConfirm(null)}>닫기</Button>
           <Button
             color="warning"
             disabled={task.busy}

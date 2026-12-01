@@ -33,9 +33,16 @@ export default function Inventory({ user }: { user: User }) {
   const task = useTask(),
     key = useRequestKey(),
     form = useForm<{ delta: number; reason: string }>();
+  const editable = can(user, "WAREHOUSE");
+  function openStock(value: Row) {
+    setRow(value);
+    key.reset();
+    task.setError(null);
+    form.reset({ delta: 1, reason: "" });
+  }
   const columns: GridColDef<Row>[] = [
+    { field: "sku", headerName: "SKU", width: 145, renderCell: (p) => <Button className="document-number" aria-label={`${p.row.sku} 재고 상세 열기`} onClick={() => openStock(p.row)}>{p.row.sku}</Button> },
     { field: "warehouseName", headerName: "창고", width: 140 },
-    { field: "sku", headerName: "SKU", width: 145 },
     { field: "name", headerName: "상품", flex: 1, minWidth: 180 },
     { field: "onHand", headerName: "현재고", width: 100 },
     { field: "reserved", headerName: "예약", width: 90 },
@@ -66,12 +73,7 @@ export default function Inventory({ user }: { user: User }) {
             renderCell: (p: { row: Row }) => (
               <Button
                 size="small"
-                onClick={() => {
-                  setRow(p.row);
-                  key.reset();
-                  task.setError(null);
-                  form.reset({ delta: 1, reason: "" });
-                }}
+                onClick={() => openStock(p.row)}
               >
                 조정
               </Button>
@@ -93,7 +95,7 @@ export default function Inventory({ user }: { user: User }) {
         description="가용 재고 = 현재고 − 예약. 창고별 수량과 안전재고 부족 여부를 확인합니다."
       />
       <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ mb: 2 }}>
-        <Stack sx={{ minWidth: 220 }}>
+        <Stack sx={{ minWidth: { xs: 0, md: 220 } }}>
           <RemoteSelect
             path="/warehouses"
             label="창고 필터"
@@ -135,9 +137,9 @@ export default function Inventory({ user }: { user: User }) {
         columns={columns}
         rowId={(r) => r.warehouseId + "-" + r.productId}
       />
-      <Dialog open={!!row} onClose={() => !task.busy && setRow(null)}>
-        <form
-          onSubmit={form.handleSubmit(
+      <Dialog className="document-dialog" fullWidth maxWidth="sm" open={!!row} onClose={() => !task.busy && setRow(null)}>
+        <form noValidate
+          onSubmit={editable ? form.handleSubmit(
             (v) =>
               void task.run(async () => {
                 const payload = {
@@ -153,16 +155,17 @@ export default function Inventory({ user }: { user: User }) {
                 setRow(null);
                 key.reset();
               }, "재고를 조정했습니다."),
-          )}
+          ) : (e) => e.preventDefault()}
         >
-          <DialogTitle>재고 조정 · {row?.name}</DialogTitle>
+          <DialogTitle>{editable ? "재고 조정" : "재고 상세"} · {row?.name}</DialogTitle>
           <DialogContent>
             <Stack spacing={2} sx={{ pt: 1 }}>
               <Typography>
                 창고: {row?.warehouseName} · 현재고 {row?.onHand} / 예약{" "}
                 {row?.reserved}
               </Typography>
-              <TextField
+              <Typography role="status">가용 재고 {row ? row.onHand - row.reserved : 0}개 · 안전재고 {row?.safetyStock}개</Typography>
+              {editable && <><TextField
                 label="증감 수량"
                 type="number"
                 {...form.register("delta", {
@@ -170,16 +173,23 @@ export default function Inventory({ user }: { user: User }) {
                   required: true,
                   min: -1000000,
                   max: 1000000,
-                  validate: (n) => n !== 0,
+                  validate: (n) => Number.isInteger(n) && n !== 0 && !!row && row.onHand + n >= row.reserved,
                 })}
                 required
-                helperText="입고 조정은 양수, 차감은 음수"
+                slotProps={{ htmlInput: { min: Math.max(-1000000, row ? row.reserved - row.onHand : -1000000), max: 1000000, step: 1 } }}
+                error={!!form.formState.errors.delta}
+                helperText={form.formState.errors.delta ? "0이 아닌 정수로 입력하고 예약 재고보다 적게 차감하지 마세요." : "입고 조정은 양수, 차감은 음수"}
               />
               <TextField
                 label="조정 사유"
-                {...form.register("reason", { required: true, maxLength: 200 })}
+                {...form.register("reason", { required: true, maxLength: 200, validate: (v) => !!v.trim() })}
+                slotProps={{ htmlInput: { maxLength: 200 } }}
+                multiline
+                minRows={2}
+                error={!!form.formState.errors.reason}
+                helperText={form.formState.errors.reason ? "조정 사유를 1~200자로 입력해 주세요." : "재고 이력에 기록됩니다. 최대 200자"}
                 required
-              />
+              /></>}
               <ErrorNotice error={task.error} />
             </Stack>
           </DialogContent>
@@ -187,9 +197,9 @@ export default function Inventory({ user }: { user: User }) {
             <Button onClick={() => setRow(null)} disabled={task.busy}>
               닫기
             </Button>
-            <Button type="submit" disabled={task.busy} variant="contained">
+            {editable && <Button type="submit" disabled={task.busy} variant="contained">
               조정 확정
-            </Button>
+            </Button>}
           </DialogActions>
         </form>
       </Dialog>
