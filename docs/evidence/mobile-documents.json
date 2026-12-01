@@ -1,0 +1,81 @@
+{
+  "verifiedAt": "2026-12-01",
+  "applicationCommit": "67015032726eacdeb3621587c6fdaa83d54a41d1",
+  "ciRun": "https://github.com/kimsoonil/CoreERP/actions/runs/46577184886",
+  "ciConclusion": "success",
+  "jobs": {
+    "frontend": "success",
+    "backend": "success",
+    "browser": "success",
+    "sql-performance": "success",
+    "docker": "success"
+  },
+  "tests": {
+    "java": 62,
+    "react": 74,
+    "playwright": 5,
+    "total": 141,
+    "netlifyConfigurationSeparate": 3
+  },
+  "reactCoverage": {
+    "lines": 96.91,
+    "coveredLines": 409,
+    "totalLines": 422,
+    "branches": 92.82,
+    "coveredBranches": 375,
+    "totalBranches": 404,
+    "scope": "All source TS/TSX; tests/setup/type declarations excluded; Playwright not included"
+  },
+  "browserVerification": {
+    "fullBusinessFlowViewports": [
+      1280,
+      390
+    ],
+    "steps": [
+      "Product creation",
+      "Purchase approval",
+      "Over-receipt blocked",
+      "Receipts 4 + 6 complete 10",
+      "Sales reserve 3",
+      "Shipment confirmed",
+      "Sales +3000 and one shipment",
+      "Shipment cancelled",
+      "Inventory restored 10 on-hand, 0 reserved",
+      "Sales restored to baseline"
+    ],
+    "additionalChecks": [
+      "Warehouse role menus and API permissions at mobile widths",
+      "10000-product search and server pagination",
+      "Daily summary batch"
+    ],
+    "data": "Dedicated disposable GitHub CI PostgreSQL synthetic data"
+  },
+  "deployment": {
+    "frontend": "https://coreerp-soonil.netlify.app/",
+    "netlifyDeployId": "6b0e4f541f7fdd523da211bc",
+    "source": "67015032726eacdeb3621587c6fdaa83d54a41d1",
+    "access": "Owner-only ERP APIs; login shell public",
+    "status": "Business production pending",
+    "backendChanged": false,
+    "databaseChanged": false
+  },
+  "remoteVerification": [
+    "Owner login",
+    "Warehouse and partner selected labels remain visible",
+    "Purchase and sales item input without saving",
+    "Document number opens detail",
+    "21 received against 20 remaining disables receipt",
+    "Shipment confirmation dismissed; reserved status preserved"
+  ],
+  "remoteViewportObserved": 1470,
+  "limitations": [
+    "Native browser viewport override did not apply; mobile verification uses CI Chromium at 390px",
+    "No physical iOS or Android keyboard test",
+    "No new remote transaction was saved during form review"
+  ],
+  "initialCiFailure": {
+    "run": "https://github.com/kimsoonil/CoreERP/actions/runs/46576483992",
+    "cause": "Mobile test opened navigation before document modal exit finished",
+    "fix": "Explicitly wait for dialog closure before opening mobile menu"
+  }
+}
