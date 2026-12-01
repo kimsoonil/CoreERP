@@ -27,7 +27,11 @@ async function choose(
 }
 async function navigate(page: Page, name: string) {
   const toggle = page.getByRole("button", { name: "업무 메뉴 열기", exact: true });
-  if (await toggle.isVisible()) await toggle.click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  if ((page.viewportSize()?.width ?? 1280) <= 800) {
+    await expect(toggle).toBeVisible();
+    await toggle.click();
+  }
   await page.getByRole("link", { name, exact: true }).click();
 }
 for (const width of [1280, 390]) {
